@@ -1,0 +1,23 @@
+STEP contains three valid solids.
+STEP solids have no volumetric overlaps.
+01_wall_shell.stl single watertight body [203.998 203.998  33.8  ] mm
+02_reflector.stl single watertight body [199.998 199.998  12.8  ] mm
+03_diffuser.stl single watertight body [199.998 199.998   7.8  ] mm
+test_01_wall_shell.stl single watertight body [38.723 19.159 33.8  ] mm
+test_02_reflector.stl single watertight body [37.258 15.352 12.8  ] mm
+test_03_diffuser.stl single watertight body [37.258 15.352  7.8  ] mm
+test_cord.stl single watertight body [21.    19.933 16.   ] mm
+test_screw.stl single watertight body [18.348 29.     9.2  ] mm
+Keyhole -59.0 mm. Pocket side web >= 2.23 mm
+Keyhole 81.0 mm. Pocket side web >= 2.17 mm
+140 mm pitch, 9 mm travel, 3.4 mm wall gap under the head.
+Pocket clearance at max head height 0.8 mm. Solid separator 1.8 mm.
+Bottom cord opening and recessed tie paths clear.
+Rear route 1 33.0 mm between ports
+Rear route 2 101.5 mm between ports
+Rear route 3 33.0 mm between ports
+Rear route 4 101.5 mm between ports
+Rear route 5 33.0 mm between ports
+Rear route feed 15.0 mm between ports
+Seven through-openings, twelve clear feedthroughs and 78 LED envelopes verified in XY sections.
+Digital checks only. Print a sample and test with your hardware.

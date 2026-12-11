@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.3mf binary
+*.stl binary
+*.step binary
+*.png binary
+*.pdf binary
+*.md text diff=markdown
+*.py text diff=python

@@ -1,0 +1,5 @@
+cadquery==2.7.0
+# Additional dependencies for check.py
+trimesh==5.2.4
+shapely==2.2.0
+networkx>=3.3

@@ -1,0 +1,57 @@
+# Blossom Lamp
+
+A 3D-printable lamp in the shape of OpenAI’s Blossom. Six curved LED strips light a translucent face, with seven openings all the way through. Choose a **desk stand** or a **wall mount** with hidden screw pockets. Both versions use the same reflector, diffuser and 78-pixel WLED layout.
+
+[**Start here**](Start_here.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
+
+| Desk lamp | Wall lamp |
+| :--- | :--- |
+| [![CAD rendering of the illuminated desk lamp on its stand](Desk/Desk_build/lamp.png)](Desk/README.md) | [![CAD rendering of the illuminated wall lamp with a bottom cable exit](Wall/Wall_build/lamp.png)](Wall/README.md) |
+| 210 mm tall on a 112 × 74 mm base | 204 × 204 × 34.6 mm, screws 140 mm apart |
+| **4 plates** · 8 h 20 min · 335 g PLA | **3 plates** · 9 h 12 min · 364 g PLA |
+| [Fit tests](Desk/Desk_fit_tests_A1.3mf) · [Full A1 project](Desk/Blossom_desk_A1.3mf) | [Fit tests](Wall/Fit_tests_A1.3mf) · [Full A1 project](Wall/Blossom_wall_A1.3mf) |
+| [Print guide](Desk/A1_print_guide.pdf) · [Assembly](Desk/Desk_build/Build_guide.pdf) · [LED maps](Desk/Desk_build/Bench_maps_A4.pdf) | [Print guide](Wall/A1_print_guide.pdf) · [Assembly](Wall/Wall_build/Build_guide.pdf) · [LED maps](Wall/Wall_build/Bench_maps_A4.pdf) |
+
+The images are CAD renders. Print estimates exclude fit tests and manual spool changes. All 13 plates, including the sample sets, were sliced in Bambu Studio 2.9.2.65. **Both designs are digital prototypes.** Fit, stability, wall loading, adhesive retention and operating temperature still need physical testing.
+
+## Print on a Bambu Lab A1
+
+1. **Download the kit.** Use **Code → Download ZIP** on GitHub or clone the repository. Open the matching fit-test 3MF as a project in Bambu Studio. A 204 mm shell needs a full-size A1. Keep the supplied orientation and 100% scale so the LEDs and inserts fit.
+2. **Check the setup.** The projects use a 0.4 mm nozzle, textured PEI plate, 0.20 mm layers and 20% gyroid infill. Confirm the actual filament presets. Slice and inspect each plate before printing. There is one material per plate, so an AMS is optional.
+3. **Try the samples.** Check the three nested sections and the diffuser with a light behind it. For the wall version, also test the cable route and both screw heads. Inspect the 9.6 mm bridge above the screw pocket. Keep support material out of the pocket.
+4. **Print the lamp.** Use black PLA for the shell and desk stand, opaque white for the reflector and milky translucent white for the diffuser. The diffuser prints face down. Turn it over before assembly.
+
+For the wall mount, print the [A4](Wall/Wall_build/Drilling_template_A4.pdf) or [US Letter](Wall/Wall_build/Drilling_template_Letter.pdf) template at actual size. Check the 50 mm bar and 140 mm spacing before drilling. Use anchors suited to your wall and test the fit low on the wall first.
+
+## Light and power
+
+Each lamp uses six runs of 13 individually addressable 5 V WS2812B LEDs. Choose bare 10 mm tape at 60 LEDs per metre. You need 1.30 m plus spare material. Follow the build guide for your version, especially the different cable paths.
+
+Use an external certified 5 V, 3 A supply, a suitable WLED controller and a 2 A inline fuse. Set WLED’s current limit to **850 mA** before connecting the LEDs. Keep mains power outside the housing. Disconnect power before wiring and monitor heat during the first extended test.
+
+## Edit or verify the design
+
+| Version | Editable CAD | Print meshes | Source | Slicing results |
+| --- | --- | --- | --- | --- |
+| Desk | [STEP](Desk/Desk_build/CAD/Blossom.step) | [STLs](Desk/Desk_build/STL/) | [CadQuery](Desk/Desk_build/Source/) | [Report](Desk/Print_checks.json) |
+| Wall | [STEP](Wall/Wall_build/CAD/Blossom_wall.step) | [STLs](Wall/Wall_build/STL/) | [CadQuery](Wall/Wall_build/Source/) | [Report](Wall/Print_checks.json) |
+
+Run `python3 tools/verify.py` from the repository root to check the saved print projects, their SHA-256 hashes and local documentation links. This check uses only the Python standard library.
+
+For geometry checks, use Python 3.12 in a virtual environment. The two generators use the same dependencies.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r Desk/Desk_build/Source/requirements.txt
+python Desk/Desk_build/Source/check.py
+python Wall/Wall_build/Source/check.py
+```
+
+Run the corresponding `Source/model.py` to rebuild a version’s STEP and STL files. This overwrites its exports. If you change the design, update the Bambu Studio projects, reslice and check the guides and drilling templates against the new geometry.
+
+## Credit and license
+
+Inspired by [Martin Woodward’s Octolamp](https://github.com/martinwoodward/octolamp). The geometry was built independently in CadQuery. Printability checks used [Bambu Studio AI](https://github.com/heyixuan2/bambu-studio-ai) and [Bambu Studio](https://github.com/bambulab/BambuStudio).
+
+The original code, lamp designs and documentation in this repository are released under the [MIT License](LICENSE). OpenAI owns the Blossom mark. The license grants no rights to that mark or to third-party materials. OpenAI’s [brand guidelines](https://openai.com/brand/) restrict use of the logo on tangible merchandise. See [third-party notices](NOTICES.md). This independent project has no affiliation with or endorsement from OpenAI.

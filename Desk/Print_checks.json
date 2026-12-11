@@ -1,0 +1,243 @@
+{
+  "verification": "Bambu Studio 02.09.02.65 / A1 / 0.4 mm / Textured PEI Plate / PLA",
+  "skill": "heyixuan2/bambu-studio-ai 2.0.0 (0b83d12)",
+  "scope": "Digital CAD, mesh and slicing checks. No physical print, thermal or load test. Estimates include printer startup and exclude manual spool and plate changes.",
+  "projects": {
+    "Desk_fit_tests_A1.3mf": {
+      "sha256": "f7859024d96dddefa74498d5b4b041496de51436bd61f1ddc5de17e98afe0d97",
+      "plates": [
+        {
+          "plate": 1,
+          "filament": "Bambu PLA Basic @BBL A1",
+          "layers": 132,
+          "wall_loops": 4,
+          "seconds": 1411,
+          "grams": 5.12,
+          "filament_changes": 0,
+          "supports": false,
+          "plate_warnings": [],
+          "objects": [
+            {
+              "name": "Shell sample",
+              "source": "test_01_shell.stl",
+              "bed_xy_min_mm": [
+                108.64,
+                118.42
+              ],
+              "dimensions_mm": [
+                38.72,
+                19.16,
+                26.4
+              ],
+              "bodies": 1,
+              "mesh_repair": false,
+              "skill_score_out_of_10": 10.0,
+              "skill_flags": []
+            }
+          ]
+        },
+        {
+          "plate": 2,
+          "filament": "Bambu PLA Basic @BBL A1",
+          "layers": 64,
+          "wall_loops": 3,
+          "seconds": 901,
+          "grams": 1.84,
+          "filament_changes": 0,
+          "supports": false,
+          "plate_warnings": [],
+          "objects": [
+            {
+              "name": "Reflector sample",
+              "source": "test_02_reflector.stl",
+              "bed_xy_min_mm": [
+                109.37,
+                120.32
+              ],
+              "dimensions_mm": [
+                37.26,
+                15.35,
+                12.8
+              ],
+              "bodies": 1,
+              "mesh_repair": false,
+              "skill_score_out_of_10": 10.0,
+              "skill_flags": []
+            }
+          ]
+        },
+        {
+          "plate": 3,
+          "filament": "Bambu PLA Translucent @BBL A1",
+          "layers": 39,
+          "wall_loops": 3,
+          "seconds": 788,
+          "grams": 1.24,
+          "filament_changes": 0,
+          "supports": false,
+          "plate_warnings": [],
+          "objects": [
+            {
+              "name": "Diffuser sample - face down",
+              "source": "test_03_diffuser.stl",
+              "bed_xy_min_mm": [
+                109.37,
+                120.32
+              ],
+              "dimensions_mm": [
+                37.26,
+                15.35,
+                7.8
+              ],
+              "bodies": 1,
+              "mesh_repair": false,
+              "skill_score_out_of_10": 10.0,
+              "skill_flags": []
+            }
+          ]
+        }
+      ]
+    },
+    "Blossom_desk_A1.3mf": {
+      "sha256": "53ddde33c4c7752d6753fe308b34abe17ec833ee5115e8db01ea687f39f703cd",
+      "plates": [
+        {
+          "plate": 1,
+          "filament": "Bambu PLA Basic @BBL A1",
+          "layers": 132,
+          "wall_loops": 4,
+          "seconds": 12518,
+          "grams": 177.47,
+          "filament_changes": 0,
+          "supports": false,
+          "plate_warnings": [],
+          "objects": [
+            {
+              "name": "01 Desk shell",
+              "source": "01_shell.stl",
+              "bed_xy_min_mm": [
+                26.0,
+                26.0
+              ],
+              "dimensions_mm": [
+                204.0,
+                204.0,
+                26.4
+              ],
+              "bodies": 1,
+              "mesh_repair": false,
+              "skill_score_out_of_10": 10.0,
+              "skill_flags": []
+            }
+          ]
+        },
+        {
+          "plate": 2,
+          "filament": "Bambu PLA Basic @BBL A1",
+          "layers": 64,
+          "wall_loops": 3,
+          "seconds": 6925,
+          "grams": 67.36,
+          "filament_changes": 0,
+          "supports": false,
+          "plate_warnings": [],
+          "objects": [
+            {
+              "name": "02 Reflector",
+              "source": "02_reflector.stl",
+              "bed_xy_min_mm": [
+                28.0,
+                28.0
+              ],
+              "dimensions_mm": [
+                200.0,
+                200.0,
+                12.8
+              ],
+              "bodies": 1,
+              "mesh_repair": false,
+              "skill_score_out_of_10": 10.0,
+              "skill_flags": []
+            }
+          ]
+        },
+        {
+          "plate": 3,
+          "filament": "Bambu PLA Translucent @BBL A1",
+          "layers": 39,
+          "wall_loops": 3,
+          "seconds": 5257,
+          "grams": 43.42,
+          "filament_changes": 0,
+          "supports": false,
+          "plate_warnings": [],
+          "objects": [
+            {
+              "name": "03 Diffuser - face down",
+              "source": "03_diffuser.stl",
+              "bed_xy_min_mm": [
+                28.0,
+                28.0
+              ],
+              "dimensions_mm": [
+                200.0,
+                200.0,
+                7.8
+              ],
+              "bodies": 1,
+              "mesh_repair": false,
+              "skill_score_out_of_10": 10.0,
+              "skill_flags": []
+            }
+          ]
+        },
+        {
+          "plate": 4,
+          "filament": "Bambu PLA Basic @BBL A1",
+          "layers": 160,
+          "wall_loops": 4,
+          "seconds": 5308,
+          "grams": 46.6,
+          "filament_changes": 0,
+          "supports": false,
+          "plate_warnings": [],
+          "objects": [
+            {
+              "name": "04 Stand",
+              "source": "04_stand.stl",
+              "bed_xy_min_mm": [
+                72.0,
+                91.0
+              ],
+              "dimensions_mm": [
+                112.0,
+                74.0,
+                32.12
+              ],
+              "bodies": 1,
+              "mesh_repair": false,
+              "skill_score_out_of_10": 10.0,
+              "skill_flags": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "process": {
+    "printer_settings_id": "Bambu Lab A1 0.4 nozzle",
+    "curr_bed_type": "Textured PEI Plate",
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_generator": "arachne",
+    "sparse_infill_density": "20%",
+    "sparse_infill_pattern": "gyroid",
+    "enable_support": "0",
+    "enable_prime_tower": "0",
+    "brim_type": "no_brim",
+    "top_shell_layers": "6",
+    "bottom_shell_layers": "6",
+    "bridge_speed": "30",
+    "nozzle_diameter": "0.4"
+  }
+}

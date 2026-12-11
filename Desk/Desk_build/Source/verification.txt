@@ -1,0 +1,17 @@
+STEP contains four valid solids.
+STEP solids have no volumetric overlaps.
+01_shell.stl single watertight body [203.998 203.998  26.4  ] mm
+02_reflector.stl single watertight body [199.998 199.998  12.8  ] mm
+03_diffuser.stl single watertight body [199.998 199.998   7.8  ] mm
+04_stand.stl single watertight body [112.     74.     32.119] mm
+test_01_shell.stl single watertight body [38.723 19.159 26.4  ] mm
+test_02_reflector.stl single watertight body [37.258 15.352 12.8  ] mm
+test_03_diffuser.stl single watertight body [37.258 15.352  7.8  ] mm
+Rear route 1 33.0 mm between ports
+Rear route 2 101.5 mm between ports
+Rear route 3 33.0 mm between ports
+Rear route 4 101.5 mm between ports
+Rear route 5 33.0 mm between ports
+Rear route feed 49.0 mm between ports
+Seven through-openings, twelve clear feedthroughs and 78 LED envelopes verified in XY sections.
+Digital checks only. Print a sample and test with your hardware.

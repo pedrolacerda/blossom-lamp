@@ -1,0 +1,29 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local builds, slicer output and downloads
+/build/
+/dist/
+/scratch/
+/bambu-output/
+*.gcode
+*.gcode.3mf
+*.zip
+*.log
+*.3mf.bak
+*.blend[0-9]
+
+# Local settings, editor files and secrets
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+*.pem
+*.key
