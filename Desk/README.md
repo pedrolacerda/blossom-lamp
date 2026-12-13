@@ -1,6 +1,6 @@
 # Blossom desk lamp for the Bambu Lab A1
 
-[Print guide](A1_print_guide.pdf) · [Parts preview](Parts_preview.png) · [Assembled lamp](Desk_build/lamp.png)
+[Print guide](A1_print_guide.pdf) · [Filament guide](../Filaments.pdf) · [Parts preview](Parts_preview.png) · [Assembled lamp](Desk_build/lamp.png)
 
 The lamp stands 210 mm high on its 112 × 74 mm foot. The light assembly measures 204 × 204 × 27.2 mm. Use the stand and rear cable entry supplied with this desk version.
 
@@ -8,6 +8,8 @@ The lamp stands 210 mm high on its 112 × 74 mm foot. The light assembly measure
 2. Print the three matching samples. Seat the white tray on the black ledge and turn the diffuser over to fit its skirt against the rails. Check that they fit without force. Try a light behind the sample to evaluate the face material.
 3. Open [Blossom_desk_A1.3mf](Blossom_desk_A1.3mf). Print one plate at a time. Use black for plates 1 and 4, opaque white for 2 and milky translucent white for 3. The diffuser prints face down and looks mirrored on the bed.
 4. Read the [illustrated build guide](Desk_build/Build_guide.pdf) and [wiring maps](Desk_build/Bench_maps_A4.pdf) before installing the LEDs. Use the 5 V setup and 850 mA WLED limit in the guide. Let the retaining silicone cure flat. The taller stand lip goes behind the lamp. Keep the cable clear of the cradle and support the controller separately.
+
+The estimates below use the saved presets. If you buy the [suggested spools](../Filaments.pdf), select **Bambu PLA Matte** for plate 2 (Ivory White) and **Bambu PLA Basic** for plate 3 (Jade White) in both projects. Reslice and check the diffuser sample over your LEDs before printing the full face.
 
 | Plate | Filament | Samples | Lamp |
 | --- | --- | --- | --- |

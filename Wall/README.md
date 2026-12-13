@@ -1,6 +1,6 @@
 # Blossom wall lamp for Bambu Lab A1
 
-[Start with the two-page print guide](A1_print_guide.pdf) · [See the finished design](Wall_build/lamp.png) · [See parts on the bed](Parts_preview.png)
+[Start with the print guide](A1_print_guide.pdf) · [Filament guide](../Filaments.pdf) · [See the finished design](Wall_build/lamp.png) · [See parts on the bed](Parts_preview.png)
 
 The assembled lamp measures 204 × 204 × 34.6 mm. This edition adds a stepped cable-tie recess so straight lines can span the pocket before the short oval holes start. The screw spacing, LED route and two optical inserts are unchanged. Use the shell and cord sample in this package together.
 
@@ -8,6 +8,8 @@ The assembled lamp measures 204 × 204 × 34.6 mm. This edition adds a stepped c
 2. Start with black PLA on plate 1. The wide keyhole entry sits against the bed. Check the bridge for sagging and test both screws. Check that the cable fits and the tie lock sits inside its recess. Then fit the short white reflector and translucent lens from plates 2 and 3 into the black shell section. Check the lens over a light before committing to the full print.
 3. Open [Blossom_wall_A1.3mf](Blossom_wall_A1.3mf) and repeat the three-plate sequence with the same settings. Print one plate at a time. Change the spool between plates if using an external spool and turn off AMS in the send dialog. The diffuser is face down and looks mirrored in the project.
 4. Use the [assembly guide](Wall_build/Build_guide.pdf), [LED maps](Wall_build/Bench_maps_A4.pdf) and [A4](Wall_build/Drilling_template_A4.pdf) or [Letter](Wall_build/Drilling_template_Letter.pdf) template. Print the template at actual size and measure the 50 mm bar and 140 mm hole spacing. Read the [wiring and mounting notes](Wall_build/README.md) before powering or hanging the lamp.
+
+The estimates below use the saved presets. If you buy the [suggested spools](../Filaments.pdf), select **Bambu PLA Matte** for plate 2 (Ivory White) and **Bambu PLA Basic** for plate 3 (Jade White) in both projects. Reslice and check the diffuser sample over your LEDs before printing the full face.
 
 | Plate | Filament | Samples | Lamp |
 | --- | --- | --- | --- |

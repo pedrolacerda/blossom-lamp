@@ -2,7 +2,7 @@
 
 A 3D-printable lamp in the shape of OpenAI’s Blossom. Six curved LED strips light a translucent face, with seven openings all the way through. Choose a **desk stand** or a **wall mount** with hidden screw pockets. Both versions use the same reflector, diffuser and 78-pixel WLED layout.
 
-[**Start here**](Start_here.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
+[**Start here**](Start_here.pdf) · [Filament buying guide](Filaments.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
 
 | Desk lamp | Wall lamp |
 | :--- | :--- |
@@ -13,6 +13,20 @@ A 3D-printable lamp in the shape of OpenAI’s Blossom. Six curved LED strips li
 | [Print guide](Desk/A1_print_guide.pdf) · [Assembly](Desk/Desk_build/Build_guide.pdf) · [LED maps](Desk/Desk_build/Bench_maps_A4.pdf) | [Print guide](Wall/A1_print_guide.pdf) · [Assembly](Wall/Wall_build/Build_guide.pdf) · [LED maps](Wall/Wall_build/Bench_maps_A4.pdf) |
 
 The images are CAD renders. Print estimates exclude fit tests and manual spool changes. All 13 plates, including the sample sets, were sliced in Bambu Studio 2.9.2.65. **Both designs are digital prototypes.** Fit, stability, wall loading, adhesive retention and operating temperature still need physical testing.
+
+## Filaments to buy
+
+One 1 kg spool of each 1.75 mm PLA below covers both lamps and both fit-test sets. If you have partial spools, use the rounded estimates below and leave extra for priming and retries. The [shopping list](Filaments.pdf) breaks down usage by lamp and plate.
+
+| Plate and part | Bambu Lab example | Both lamps with tests |
+| --- | --- | --- |
+| 1 shell and 4 desk stand | [PLA Basic](https://store.bambulab.com/products/pla-basic) Black (10101) | 497 g |
+| 2 reflector | [PLA Matte](https://store.bambulab.com/products/pla-matte) Ivory White (11100) | 139 g |
+| 3 diffuser | PLA Basic Jade White (10100) | 90 g |
+
+The estimates use the saved 3MF presets. For these examples, change filament 2 to **Bambu PLA Matte** and filament 3 to **Bambu PLA Basic** in both the fit-test and full projects, then reslice. For a matte shell and stand, try PLA Matte Charcoal (11101) with the Matte preset.
+
+**Test the 1.2 mm diffuser sample over your LEDs first.** Jade White may give a soft glow. If it looks dim, try milky translucent PLA with its matching preset. Clear PLA can show individual LEDs. These filament choices have yet to be tested physically.
 
 ## Print on a Bambu Lab A1
 
