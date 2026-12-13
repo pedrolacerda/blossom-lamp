@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 205"><title>How to count pixels and cut a two-pixel test piece. Cut across pad centers only.</title><style>text{font-family:"Noto Sans",Arial,sans-serif}</style>
+<rect x="0" y="0" width="700" height="205" rx="9" fill="#edf3ef" stroke="none" stroke-width="1"/>
+<rect x="62" y="50" width="565" height="93" rx="3" fill="#fff" stroke="#99b6ac" stroke-width="1.5"/>
+<rect x="53" y="56" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="53" y="87" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="53" y="118" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="193" y="56" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="193" y="87" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="193" y="118" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="333" y="56" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="333" y="87" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="333" y="118" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="473" y="56" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="473" y="87" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="473" y="118" width="24" height="18" rx="4" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="117" y="78" width="36" height="36" rx="4" fill="#fff" stroke="#798e86" stroke-width="1"/>
+<circle cx="135" cy="96" r="12" fill="#f1e7be"/>
+<circle cx="131" cy="92" r="2" fill="#b73e29"/>
+<circle cx="135" cy="101" r="2" fill="#006950"/>
+<circle cx="139" cy="92" r="2" fill="#20589c"/>
+<path d="M116 64L154 64" fill="none" stroke="#20589c" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<path transform="translate(154 64) rotate(0.0)" d="M0 0L-9 -5.3999999999999995V5.3999999999999995Z" fill="#20589c"/>
+<text x="81" y="70" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">5V</text>
+<text x="81" y="101" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">DI</text>
+<text x="81" y="132" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">G</text>
+<text x="189" y="70" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">5V</text>
+<text x="189" y="101" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">DO</text>
+<text x="189" y="132" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">G</text>
+<text x="135" y="133" font-size="14" font-weight="700" fill="#182d29" text-anchor="middle">01</text>
+<rect x="257" y="78" width="36" height="36" rx="4" fill="#fff" stroke="#798e86" stroke-width="1"/>
+<circle cx="275" cy="96" r="12" fill="#f1e7be"/>
+<circle cx="271" cy="92" r="2" fill="#b73e29"/>
+<circle cx="275" cy="101" r="2" fill="#006950"/>
+<circle cx="279" cy="92" r="2" fill="#20589c"/>
+<path d="M256 64L294 64" fill="none" stroke="#20589c" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<path transform="translate(294 64) rotate(0.0)" d="M0 0L-9 -5.3999999999999995V5.3999999999999995Z" fill="#20589c"/>
+<text x="221" y="70" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">5V</text>
+<text x="221" y="101" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">DI</text>
+<text x="221" y="132" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">G</text>
+<text x="329" y="70" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">5V</text>
+<text x="329" y="101" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">DO</text>
+<text x="329" y="132" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">G</text>
+<text x="275" y="133" font-size="14" font-weight="700" fill="#182d29" text-anchor="middle">02</text>
+<rect x="397" y="78" width="36" height="36" rx="4" fill="#fff" stroke="#798e86" stroke-width="1"/>
+<circle cx="415" cy="96" r="12" fill="#f1e7be"/>
+<circle cx="411" cy="92" r="2" fill="#b73e29"/>
+<circle cx="415" cy="101" r="2" fill="#006950"/>
+<circle cx="419" cy="92" r="2" fill="#20589c"/>
+<path d="M396 64L434 64" fill="none" stroke="#20589c" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<path transform="translate(434 64) rotate(0.0)" d="M0 0L-9 -5.3999999999999995V5.3999999999999995Z" fill="#20589c"/>
+<text x="361" y="70" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">5V</text>
+<text x="361" y="101" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">DI</text>
+<text x="361" y="132" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">G</text>
+<text x="469" y="70" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">5V</text>
+<text x="469" y="101" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">DO</text>
+<text x="469" y="132" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">G</text>
+<rect x="537" y="78" width="36" height="36" rx="4" fill="#fff" stroke="#798e86" stroke-width="1"/>
+<circle cx="555" cy="96" r="12" fill="#f1e7be"/>
+<circle cx="551" cy="92" r="2" fill="#b73e29"/>
+<circle cx="555" cy="101" r="2" fill="#006950"/>
+<circle cx="559" cy="92" r="2" fill="#20589c"/>
+<path d="M536 64L574 64" fill="none" stroke="#20589c" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<path transform="translate(574 64) rotate(0.0)" d="M0 0L-9 -5.3999999999999995V5.3999999999999995Z" fill="#20589c"/>
+<text x="501" y="70" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">5V</text>
+<text x="501" y="101" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">DI</text>
+<text x="501" y="132" font-size="12" font-weight="700" fill="#435d55" text-anchor="start">G</text>
+<text x="609" y="70" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">5V</text>
+<text x="609" y="101" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">DO</text>
+<text x="609" y="132" font-size="12" font-weight="700" fill="#435d55" text-anchor="end">G</text>
+<path d="M65 40v116" fill="none" stroke="#b73e29" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M345 40v116" fill="none" stroke="#b73e29" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="205" y="29" font-size="16" font-weight="700" fill="#006950" text-anchor="middle">Keep these two pixels</text>
+<text x="482" y="29" font-size="15" font-weight="700" fill="#435d55" text-anchor="middle">Spare strip</text>
+<path d="M65 173L344 173" fill="none" stroke="#20589c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="none"/>
+<path transform="translate(344 173) rotate(0.0)" d="M0 0L-9 -5.3999999999999995V5.3999999999999995Z" fill="#20589c"/>
+<text x="64" y="193" font-size="14" font-weight="700" fill="#20589c" text-anchor="start">DIN</text>
+<text x="345" y="193" font-size="14" font-weight="700" fill="#20589c" text-anchor="end">DOUT</text>
+<text x="373" y="178" font-size="15" font-weight="700" fill="#b73e29" text-anchor="start">Cut along the marked line</text>
+</svg>

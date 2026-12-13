@@ -1,5 +1,9 @@
 # Blossom desk lamp for the Bambu Lab A1
 
+**[Assembly and operating manual](../Manual.pdf)** · [Interactive LED map](../Manual.html#rails) · [WLED controls](../Manual.html#operate)
+
+Read pages 5–14 before wiring. Try two spare pixels first and check the 850 mA limiter. Follow the desk cable route on page 10 and seat the stand on page 15. Print page 22 as a bench checklist. Open the HTML links from the extracted project in a browser.
+
 [Print guide](A1_print_guide.pdf) · [Filament guide](../Filaments.pdf) · [Parts preview](Parts_preview.png) · [Assembled lamp](Desk_build/lamp.png)
 
 The lamp stands 210 mm high on its 112 × 74 mm foot. The light assembly measures 204 × 204 × 27.2 mm. Use the stand and rear cable entry supplied with this desk version.

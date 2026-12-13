@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 253"><title>Example jumper from run 1 to run 2. +5 V and ground swap positions in this example. Conductors are insulated.</title><style>text{font-family:"Noto Sans",Arial,sans-serif}</style>
+<rect x="0" y="0" width="700" height="253" rx="8" fill="#edf3ef" stroke="none" stroke-width="1"/>
+<text x="20" y="33" font-size="16" font-weight="700" fill="#182d29" text-anchor="start">Run 1  /  end</text>
+<rect x="20" y="52" width="185" height="134" rx="4" fill="#fff" stroke="#99b6ac" stroke-width="1.5"/>
+<rect x="94" y="101" width="36" height="36" rx="4" fill="#fff" stroke="#798e86" stroke-width="1"/>
+<circle cx="112" cy="119" r="12" fill="#f1e7be"/>
+<circle cx="108" cy="115" r="2" fill="#b73e29"/>
+<circle cx="112" cy="124" r="2" fill="#006950"/>
+<circle cx="116" cy="115" r="2" fill="#20589c"/>
+<path d="M83 76L141 76" fill="none" stroke="#20589c" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<path transform="translate(141 76) rotate(0.0)" d="M0 0L-10 -6.0V6.0Z" fill="#20589c"/>
+<text x="493" y="33" font-size="16" font-weight="700" fill="#182d29" text-anchor="start">Run 2  /  start</text>
+<rect x="493" y="52" width="185" height="134" rx="4" fill="#fff" stroke="#99b6ac" stroke-width="1.5"/>
+<rect x="567" y="101" width="36" height="36" rx="4" fill="#fff" stroke="#798e86" stroke-width="1"/>
+<circle cx="585" cy="119" r="12" fill="#f1e7be"/>
+<circle cx="581" cy="115" r="2" fill="#b73e29"/>
+<circle cx="585" cy="124" r="2" fill="#006950"/>
+<circle cx="589" cy="115" r="2" fill="#20589c"/>
+<path d="M556 76L614 76" fill="none" stroke="#20589c" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<path transform="translate(614 76) rotate(0.0)" d="M0 0L-10 -6.0V6.0Z" fill="#20589c"/>
+<rect x="182" y="68" width="23" height="20" rx="3" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="493" y="150" width="23" height="20" rx="3" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<text x="176" y="83" font-size="14" font-weight="700" fill="#b73e29" text-anchor="end">+5 V</text>
+<text x="523" y="165" font-size="14" font-weight="700" fill="#b73e29" text-anchor="start">+5 V</text>
+<path d="M195 78H238C278 78 278 160 318 160H504" fill="none" stroke="#edf3ef" stroke-linejoin="round" stroke-linecap="round" stroke-width="13" stroke-dasharray="none"/>
+<path d="M195 78H238C278 78 278 160 318 160H504" fill="none" stroke="#b73e29" stroke-linejoin="round" stroke-linecap="round" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="194" cy="78" r="6" fill="#839a98"/>
+<circle cx="193" cy="76" r="2" fill="#fff"/>
+<circle cx="504" cy="160" r="6" fill="#839a98"/>
+<circle cx="503" cy="158" r="2" fill="#fff"/>
+<rect x="182" y="150" width="23" height="20" rx="3" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="493" y="68" width="23" height="20" rx="3" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<text x="176" y="165" font-size="14" font-weight="700" fill="#182d29" text-anchor="end">GND</text>
+<text x="523" y="83" font-size="14" font-weight="700" fill="#182d29" text-anchor="start">GND</text>
+<path d="M195 160H380C420 160 420 78 460 78H504" fill="none" stroke="#edf3ef" stroke-linejoin="round" stroke-linecap="round" stroke-width="13" stroke-dasharray="none"/>
+<path d="M195 160H380C420 160 420 78 460 78H504" fill="none" stroke="#182d29" stroke-linejoin="round" stroke-linecap="round" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="194" cy="160" r="6" fill="#839a98"/>
+<circle cx="193" cy="158" r="2" fill="#fff"/>
+<circle cx="504" cy="78" r="6" fill="#839a98"/>
+<circle cx="503" cy="76" r="2" fill="#fff"/>
+<rect x="182" y="109" width="23" height="20" rx="3" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<rect x="493" y="109" width="23" height="20" rx="3" fill="#e0a14b" stroke="none" stroke-width="1"/>
+<text x="176" y="124" font-size="14" font-weight="700" fill="#20589c" text-anchor="end">DO</text>
+<text x="523" y="124" font-size="14" font-weight="700" fill="#20589c" text-anchor="start">DI</text>
+<path d="M195 119H310C350 119 350 119 390 119H504" fill="none" stroke="#edf3ef" stroke-linejoin="round" stroke-linecap="round" stroke-width="13" stroke-dasharray="none"/>
+<path d="M195 119H310C350 119 350 119 390 119H504" fill="none" stroke="#20589c" stroke-linejoin="round" stroke-linecap="round" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="194" cy="119" r="6" fill="#839a98"/>
+<circle cx="193" cy="117" r="2" fill="#fff"/>
+<circle cx="504" cy="119" r="6" fill="#839a98"/>
+<circle cx="503" cy="117" r="2" fill="#fff"/>
+<text x="350" y="75" font-size="15" font-weight="700" fill="#20589c" text-anchor="middle">DOUT  to  DIN</text>
+<path d="M324 119L375 119" fill="none" stroke="#20589c" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="none"/>
+<path transform="translate(375 119) rotate(0.0)" d="M0 0L-12 -7.199999999999999V7.199999999999999Z" fill="#20589c"/>
+<text x="350" y="218" font-size="15" font-weight="700" fill="#435d55" text-anchor="middle">Insulated crossings  /  no splice</text>
+</svg>

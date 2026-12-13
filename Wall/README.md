@@ -1,5 +1,9 @@
 # Blossom wall lamp for Bambu Lab A1
 
+**[Assembly and operating manual](../Manual.pdf)** · [Interactive LED map](../Manual.html#rails) · [WLED controls](../Manual.html#operate)
+
+Read pages 5–14 before wiring. Try two spare pixels first and check the 850 mA limiter. Use the recessed wall cable tie on page 10 and follow pages 15–16 for closure and mounting. Print page 22 as a bench checklist. Open the HTML links from the extracted project in a browser.
+
 [Start with the print guide](A1_print_guide.pdf) · [Filament guide](../Filaments.pdf) · [See the finished design](Wall_build/lamp.png) · [See parts on the bed](Parts_preview.png)
 
 The assembled lamp measures 204 × 204 × 34.6 mm. This edition adds a stepped cable-tie recess so straight lines can span the pocket before the short oval holes start. The screw spacing, LED route and two optical inserts are unchanged. Use the shell and cord sample in this package together.

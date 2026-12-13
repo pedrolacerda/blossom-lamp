@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
@@ -11,18 +12,46 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class ManualLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.targets = []
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key == "id":
+                self.ids.add(value)
+            elif key in ("href", "src"):
+                self.targets.append(value)
+
+
 def check_links():
-    """Check relative Markdown links, including links to images and directories."""
+    """Check the offline manual, diagrams, navigation and Markdown links."""
+    manual = ROOT / "Manual.html"
+    parser = ManualLinks()
+    parser.feed(manual.read_text(encoding="utf-8"))
+    parser.close()
+
+    def check(doc, link):
+        target = urlsplit(link)
+        if target.scheme or target.netloc:
+            return
+        path = (doc.parent / unquote(target.path)).resolve() if target.path else doc
+        if not path.is_relative_to(ROOT) or not path.exists():
+            raise ValueError(f"{doc.relative_to(ROOT)} has a broken link to {link}")
+        if path == manual and target.fragment and target.fragment not in parser.ids:
+            raise ValueError(f"Unknown section in {link}")
+        if path.suffix == ".svg":
+            ET.parse(path)
+
+    for link in parser.targets:
+        check(manual, link)
     for doc in ROOT.rglob("*.md"):
         if any(part.startswith(".") for part in doc.relative_to(ROOT).parts):
             continue
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
-            target = urlsplit(link)
-            if target.scheme or target.netloc or not target.path:
-                continue
-            path = (doc.parent / unquote(target.path)).resolve()
-            if not path.is_relative_to(ROOT) or not path.exists():
-                raise ValueError(f"{doc.relative_to(ROOT)} has a broken link to {link}")
+            check(doc, link)
 
 
 def check_project(path, info, process):
@@ -57,7 +86,7 @@ def main():
             raise ValueError(f"Missing or unreported print project in {variant}")
         for name, info in projects.items():
             check_project(folder / name, info, report["process"])
-    print("All projects and relative Markdown links passed.")
+    print("All projects, manual resources and relative links passed.")
 
 
 if __name__ == "__main__":

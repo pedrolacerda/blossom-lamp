@@ -2,7 +2,7 @@
 
 A 3D-printable lamp in the shape of OpenAI’s Blossom. Six curved LED strips light a translucent face, with seven openings all the way through. Choose a **desk stand** or a **wall mount** with hidden screw pockets. Both versions use the same reflector, diffuser and 78-pixel WLED layout.
 
-[**Start here**](Start_here.pdf) · [Filament buying guide](Filaments.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
+[**Assembly and operating manual**](Manual.pdf) · [A1 print overview](Start_here.pdf) · [Filament buying guide](Filaments.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
 
 | Desk lamp | Wall lamp |
 | :--- | :--- |
@@ -13,6 +13,21 @@ A 3D-printable lamp in the shape of OpenAI’s Blossom. Six curved LED strips li
 | [Print guide](Desk/A1_print_guide.pdf) · [Assembly](Desk/Desk_build/Build_guide.pdf) · [LED maps](Desk/Desk_build/Bench_maps_A4.pdf) | [Print guide](Wall/A1_print_guide.pdf) · [Assembly](Wall/Wall_build/Build_guide.pdf) · [LED maps](Wall/Wall_build/Bench_maps_A4.pdf) |
 
 The images are CAD renders. Print estimates exclude fit tests and manual spool changes. All 13 plates, including the sample sets, were sliced in Bambu Studio 2.9.2.65. **Both designs are digital prototypes.** Fit, stability, wall loading, adhesive retention and operating temperature still need physical testing.
+
+## Build, wire and control the lamp
+
+Use the [illustrated manual (PDF)](Manual.pdf) at the bench. For the interactive version, extract the full project, open [Manual.html](Manual.html) in a browser and select **Front map and strip cuts**. Tap a run number to locate its rail, pixel range and connections. The map works offline and does not control any hardware.
+
+| Manual pages | What to do |
+| --- | --- |
+| 2–4 | Identify the printed parts, choose compatible electronics and check the A1 samples. |
+| 5–8 | Wire the fused 5 V supply, join Wi-Fi, set the WLED limiter and test two spare pixels. |
+| 9–14 | Cut six 13-pixel strips, secure the cable, solder five jumpers and test with the face loose. |
+| 15–16 | Bond the inserts and use the desk stand or mount the wall shell. |
+| 17–19 | Save steady and animated presets, use a timer or supported button and back up WLED. |
+| 20–22 | Diagnose faults, record the build and print the one-page bench checklist. |
+
+The instructions assume an external controller with WLED preinstalled. The QuinLED Dig-Uno v4 example is board-specific. Verify your revision’s data pin, terminal labels and power ratings. Leave the lamp disconnected until the 850 mA limiter is saved. Use the separate actual-size wiring maps and drilling templates for measurements.
 
 ## Filaments to buy
 
@@ -30,7 +45,7 @@ The estimates use the saved 3MF presets. For these examples, change filament 2 t
 
 ## Print on a Bambu Lab A1
 
-1. **Download the kit.** Use **Code → Download ZIP** on GitHub or clone the repository. Open the matching fit-test 3MF as a project in Bambu Studio. A 204 mm shell needs a full-size A1. Keep the supplied orientation and 100% scale so the LEDs and inserts fit.
+1. **Download the kit.** Extract the full ZIP or clone the Git bundle. Open the matching fit-test 3MF as a project in Bambu Studio. A 204 mm shell needs a full-size A1. Keep the supplied orientation and 100% scale so the LEDs and inserts fit.
 2. **Check the setup.** The projects use a 0.4 mm nozzle, textured PEI plate, 0.20 mm layers and 20% gyroid infill. Confirm the actual filament presets. Slice and inspect each plate before printing. There is one material per plate, so an AMS is optional.
 3. **Try the samples.** Check the three nested sections and the diffuser with a light behind it. For the wall version, also test the cable route and both screw heads. Inspect the 9.6 mm bridge above the screw pocket. Keep support material out of the pocket.
 4. **Print the lamp.** Use black PLA for the shell and desk stand, opaque white for the reflector and milky translucent white for the diffuser. The diffuser prints face down. Turn it over before assembly.

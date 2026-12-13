@@ -1,5 +1,9 @@
 # Blossom desk lamp
 
+**[Assembly and operating manual](../../Manual.pdf)** · [Interactive LED map](../../Manual.html#rails) · [WLED controls](../../Manual.html#operate)
+
+Read pages 5–14 before wiring. Try two spare pixels first and check the 850 mA limiter. Follow the desk cable route on page 10 and seat the stand on page 15. Print page 22 as a bench checklist. Open the HTML links from the extracted project in a browser.
+
 ![CAD render of the assembled desk lamp](lamp.png)
 
 **Start with [the illustrated build guide](Build_guide.pdf)** and print the three small parts in `Fit_test/` before committing to the full build. They form one short section of the lamp. A pair of spare pixels lets you compare filaments and see how much light comes through the 1.2 mm face.

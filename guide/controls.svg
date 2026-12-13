@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 193"><title>Control landmarks. Power, master brightness and Config at top, Colors, Effects, Segments and Presets below.</title><style>text{font-family:"Noto Sans",Arial,sans-serif}</style>
+<rect x="0" y="0" width="700" height="193" rx="9" fill="#edf3ef" stroke="none" stroke-width="1"/>
+<rect x="18" y="16" width="664" height="161" rx="10" fill="#182d29" stroke="none" stroke-width="1"/>
+<text x="65" y="52" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Power</text>
+<text x="148" y="52" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Timer</text>
+<text x="223" y="52" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Peek</text>
+<text x="295" y="52" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Info</text>
+<text x="617" y="52" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Config</text>
+<path d="M347 47L544 47" fill="none" stroke="#839b93" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" stroke-dasharray="none"/>
+<path d="M347 47L379 47" fill="none" stroke="#90dcc0" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" stroke-dasharray="none"/>
+<circle cx="379" cy="47" r="8" fill="#fff"/>
+<text x="447" y="79" font-size="14" font-weight="400" fill="#cee9df" text-anchor="middle">Master brightness</text>
+<path d="M38 99L662 99" fill="none" stroke="#435d55" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="none"/>
+<text x="107" y="130" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Colors</text>
+<text x="107" y="154" font-size="13" font-weight="400" fill="#cee9df" text-anchor="middle">Choose a hue</text>
+<text x="269" y="130" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Effects</text>
+<text x="269" y="154" font-size="13" font-weight="400" fill="#cee9df" text-anchor="middle">Set motion</text>
+<text x="431" y="130" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Segments</text>
+<text x="431" y="154" font-size="13" font-weight="400" fill="#cee9df" text-anchor="middle">Select runs</text>
+<text x="593" y="130" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Presets</text>
+<text x="593" y="154" font-size="13" font-weight="400" fill="#cee9df" text-anchor="middle">Recall a look</text>
+</svg>

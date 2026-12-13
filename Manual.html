@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blossom Lamp · Assembly and operating manual · Desk and wall</title>
+<link rel="stylesheet" href="guide/manual.css">
+</head>
+<body>
+
+<section id="contents" aria-labelledby="title-contents">
+<header><a href="#contents">Blossom  /  Manual</a><span>Desk + wall   /   A1</span></header>
+<article>
+<h1 id="title-contents">Blossom Lamp</h1>
+<p class="lead">Illustrated assembly and operating manual  ·  5 V RGB lighting with WLED</p>
+<div class="pair hero"><figure><img src="Desk/Desk_build/lamp.png" alt="CAD render of the desk lamp"><figcaption>DESK  /  CAD</figcaption></figure><figure><img src="Wall/Wall_build/lamp.png" alt="CAD render of the wall lamp"><figcaption>WALL  /  CAD</figcaption></figure></div>
+<p>Build one lamp at a time. Both use the same 78 LEDs. The cord route, shell and final mounting steps differ. Read through the electrical checks before you cut or connect anything.</p>
+<nav aria-label="Contents">
+<a href="#parts"><span>02</span>How the parts fit</a>
+<a href="#kit"><span>03</span>Electronics and tools</a>
+<a href="#print"><span>04</span>A1 printing and fit tests</a>
+<a href="#circuit"><span>05</span>Fused 5 V wiring</a>
+<a href="#network"><span>06</span>Controller and Wi-Fi</a>
+<a href="#settings"><span>07</span>WLED hardware settings</a>
+<a href="#sample"><span>08</span>Two-pixel test</a>
+<a href="#rails"><span>09</span>Front map and strip cuts</a>
+<a href="#cord"><span>10</span>Cable entry and strain relief</a>
+<a href="#rear"><span>11</span>Rear map and jumpers</a>
+<a href="#join"><span>12</span>Solder and install the strips</a>
+<a href="#meter"><span>13</span>Power-off checks</a>
+<a href="#test"><span>14</span>First light and heat test</a>
+<a href="#close"><span>15</span>Closure and desk stand</a>
+<a href="#mount"><span>16</span>Wall mounting</a>
+<a href="#operate"><span>17</span>Everyday controls and presets</a>
+<a href="#segments"><span>18</span>Six outward segments</a>
+<a href="#extras"><span>19</span>Timer, buttons and backups</a>
+<a href="#faults"><span>20</span>Troubleshooting</a>
+<a href="#record"><span>21</span>Service record and references</a>
+<a href="#bench"><span>22</span>Bench checklist</a></nav>
+<aside class="warn"><strong>Prototype status.</strong> The geometry and print files have been checked digitally. The wiring, light output, temperature, printed fit and wall retention still require physical tests. Use indoors in a dry location and supervise operation.</aside>
+<p class="fine">Open Manual.html from the extracted project for the interactive strip map. On a phone, swipe wide diagrams sideways. Use the separate scale templates for marking and drilling.</p>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>01 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="parts" aria-labelledby="title-parts">
+<header><a href="#contents">Blossom  /  Manual</a><span>Plan   /   Both versions</span></header>
+<article>
+<h2 id="title-parts">How the lamp fits together</h2>
+<p class="lead">Look into the open black shell from the front. The cable and five small wire bundles sit behind the white tray. Only the 5 V lead comes out of the lamp.</p>
+<img class="exploded" src="Desk/Desk_build/exploded.png" alt="Exploded desk model. From left to right, diffuser, reflector and housing.">
+<div class="trio">
+<div><h4>03  /  Diffuser</h4><p>The 1.2 mm face spreads the light. The shallow skirt faces into the tray.</p></div>
+<div><h4>02  /  Reflector</h4><p>Twelve oval ports take the wires to the back. The side rails hold the tape.</p></div>
+<div><h4>01  /  Shell</h4><p>The ledge supports the tray. The wall version adds two screw pockets.</p></div></div>
+<h3>Inside one channel</h3>
+<figure><img src="guide/channel.svg" alt="Cross-section with a side-facing pixel on the vertical reflector wall and wires below the tray."><figcaption>Section through the desk lamp. The wall shell adds 7.4 mm behind the same wiring space. Colors identify layers.</figcaption></figure>
+<p><b>From the wall or stand toward you</b> &nbsp; Shell, flat wiring, reflector with LEDs, then diffuser. The LEDs shine sideways across the white channel. Laying them flat on the floor can create bright dots and leave the wires in the way.</p>
+<aside class="tip"><strong>Choose a location first.</strong> Leave room for a short lead to an enclosed external controller, a reachable adapter, ventilation and a little slack. The printed parts have no controller or mains compartment.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>02 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="kit" aria-labelledby="title-kit">
+<header><a href="#contents">Blossom  /  Manual</a><span>Plan   /   Shopping list</span></header>
+<article>
+<h2 id="title-kit">Gather the parts for one lamp</h2>
+<p class="lead">This build assumes a preassembled controller with WLED already installed. A phone or laptop with a browser is enough to configure it.</p>
+<table class="dense">
+<thead><tr><th>Quantity</th><th>What to buy</th><th>Check before ordering</th></tr></thead>
+<tbody>
+<tr><td>2 m</td><td>5 V WS2812B RGB strip</td><td>60 individually addressable pixels/m, bare 10 mm PCB, one pixel per cut. Flexible to a 20 mm radius. Six runs use 1.30 m. Avoid waterproof sleeves and 12 V tape.</td></tr>
+<tr><td>1</td><td>WLED controller + case</td><td>5 V input and 5 V pass-through, level-shifted data, power path rated for at least 2 A. Choose a documented output. Example on page 5.</td></tr>
+<tr><td>1</td><td>Regulated 5 V DC, 3 A adapter</td><td>Certified, enclosed plug-in type. Match the DC plug, polarity and local outlet. Use a mating insulated DC socket lead rated for the supply.</td></tr>
+<tr><td>1 + spare</td><td>2 A DC fuse and covered holder</td><td>Install in series close to the adapter’s positive DC output. Check voltage, breaking capacity and lead ratings. Keep a matching spare.</td></tr>
+<tr><td>1 short lead</td><td>Flexible three-core cable</td><td>Two power conductors plus data. Check current rating, jacket diameter and tie clearance on page 10. Fit a keyed 3-pin plug outside if desired.</td></tr>
+<tr><td>About 1 m each</td><td>Stranded copper hookup wire</td><td>22 AWG for +5 V and ground, 26 AWG for data. Use flexible thin insulation. All power wiring after the fuse must carry at least 2 A in use.</td></tr>
+<tr><td>1 set</td><td>Mounting supplies</td><td>Insulating film, crimp splices, mini ties, thin strip adhesive, non-corrosive electronics-safe neutral-cure silicone rated for PLA. Wall hardware on page 16.</td></tr></tbody></table>
+<h3>Tools and consumables</h3>
+<div class="pair">
+<div><h4>Electronics</h4><p>Temperature-controlled fine-tip iron and stand, electronics solder and flux, fume extraction, heatproof mat, eye protection, strippers, crimper, snips, heat-shrink, meter and insulated test clips.</p></div>
+<div><h4>Printing and mounting</h4><p>Full-size A1, 0.4 mm nozzle, textured PEI, PLA, calipers, labels, ruler and a plastic deburring tool. For the wall, add a level, detector for hidden utilities and tools specified for your anchors.</p></div></div>
+<aside class="warn"><strong>Before splicing</strong> If you cannot identify polarity, solder small pads or interpret the meter checks, have an experienced electronics builder make and test the low-voltage harness. Keep the adapter sealed.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>03 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="print" aria-labelledby="title-print">
+<header><a href="#contents">Blossom  /  Manual</a><span>Prepare   /   Bambu Lab A1</span></header>
+<article>
+<h2 id="title-print">Print samples before the shell</h2>
+<p class="lead">The small parts let you check the sliding fit, screw capture and light transmission. Use the same spools, profiles and orientations for the full build.</p>
+<table>
+<thead><tr><th>Version</th><th>First open the fit project</th><th>Then open the full project</th></tr></thead>
+<tbody>
+<tr><td>Desk</td><td><a href="Desk/Desk_fit_tests_A1.3mf">Desk_fit_tests_A1.3mf</a></td><td><a href="Desk/Blossom_desk_A1.3mf">Blossom_desk_A1.3mf</a></td></tr>
+<tr><td>Wall</td><td><a href="Wall/Fit_tests_A1.3mf">Fit_tests_A1.3mf</a></td><td><a href="Wall/Blossom_wall_A1.3mf">Blossom_wall_A1.3mf</a></td></tr></tbody></table>
+<ol>
+<li><b>Open as a project in Bambu Studio.</b> Select the full-size A1, 0.4 mm nozzle and textured PEI. Keep 100% scale and the supplied positions. Check 0.20 mm layers, six top and bottom layers, 20% gyroid, four walls on black parts and three on white parts.</li>
+<li><b>Match each spool.</b> Use the saved materials below or select the actual profile in both projects. Slice each plate again. Inspect the first layer, the ports and any bridges in Preview. Keep supports off. Disable AMS in the send dialog for an external spool.</li>
+<li><b>Let the bed cool.</b> Remove each piece without bending thin edges. Trim loose strands and first-layer flare. Leave the rails, screw shoulders and tray ledges intact.</li></ol>
+<table class="dense">
+<thead><tr><th>Plate</th><th>Orientation and saved material</th><th>What a good sample looks like</th></tr></thead>
+<tbody>
+<tr><td>1  /  Shell</td><td>Black PLA Basic, back down</td><td>Tray rests level. On the wall build, check the extra screw and cord pieces. Reject sag in the 9.6 mm bridge if it obstructs the screw.</td></tr>
+<tr><td>2  /  Tray</td><td>Opaque white PLA Basic, rails up</td><td>The tray slides into the shell by hand. Check all twelve ports on the full part. The samples have no wire ports.</td></tr>
+<tr><td>3  /  Lens</td><td>Milky PLA Translucent, face down</td><td>Flip it over. Skirt and rails meet without force. Test a lit sample on page 8 before using a different white.</td></tr>
+<tr><td>4  /  Desk</td><td>Black PLA Basic, sole down</td><td>Full project only. Confirm the foot is flat and both cradle lips are intact.</td></tr></tbody></table>
+<aside class="tip"><strong>Using the <a href="Filaments.pdf">filament shopping list</a>?</strong> Select Bambu PLA Matte for Ivory White on plate 2 and PLA Basic for Jade White on plate 3. Keep the saved Translucent profile only with matching filament.</aside>
+<p class="fine">Nominal clearance is 0.35 mm per side. If parts bind, correct the print or calibration and repeat the sample. Scaling only one insert changes the LED and wire alignment.</p>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>04 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="circuit" aria-labelledby="title-circuit">
+<header><a href="#contents">Blossom  /  Manual</a><span>Electronics   /   Power off</span></header>
+<article>
+<h2 id="title-circuit">Trace the circuit before wiring</h2>
+<p class="lead">Use one regulated supply per lamp. Work only on the low-voltage DC side. The controller passes power to the strip and generates a separate data signal.</p>
+<figure><img src="guide/circuit.svg" alt="5 volt supply positive through a 2 amp fuse to controller VIN. Supply negative to ground. Controller positive, data and ground to matching strip pads."><figcaption>Connection diagram only. Terminal positions and wire colors vary. Follow the markings on your board and tape.</figcaption></figure>
+<ol>
+<li><b>Identify the terminals.</b> Find the main power input, LED power output, ground and the first level-shifted data output. Record the GPIO number for that output. GPIO is the processor pin number WLED uses internally.</li>
+<li><b>Plan the fuse.</b> With the adapter unplugged, put the covered 2 A holder in the +5 V lead between the DC socket and controller, close to the source. Leave the fuse out while wiring. Run the negative lead directly to controller GND. Keep any onboard fuse in place. For a socket with flying leads, join its positive wire to one holder lead. Connect the other holder lead to VIN +. Use insulated crimps sized for the wire and the correct crimp tool.</li>
+<li><b>Plan the three output wires.</b> Output +5 V goes to +5 V, DATA to DIN and GND to GND. Ground provides the data reference. Never put LED power through a GPIO pin, computer USB or small logic header. For a detachable plug, put recessed contacts on the powered side. Label each pin on both halves. Keep the LED lead short and unplugged.</li></ol>
+<aside class="tip"><strong>Worked example  /  QuinLED Dig-Uno v4</strong> For the preassembled v4 with QuinLED ESP32, use main 5 V power, LED1 for data and <b>GPIO 2</b> in WLED. Leave LED2 unused. Check the <a href="https://quinled.info/quinled-dig-uno-pinout-guide/">pinout</a> against your exact revision. Other boards can use different pins. Use a separate insulated enclosure.</aside>
+<aside class="warn"><strong>Why limit brightness?</strong> At 60 mA per pixel, unrestricted white could demand 78 × 0.060 A = 4.68 A before controller overhead. The 850 mA software target is an estimate. Keep the physical fuse and never increase its rating to cure trips.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>05 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="network" aria-labelledby="title-network">
+<header><a href="#contents">Blossom  /  Manual</a><span>Electronics   /   Controller only</span></header>
+<article>
+<h2 id="title-network">Bring the controller online</h2>
+<p class="lead">Leave all LED outputs disconnected and insulated. Set up the controller on its own so a factory startup effect cannot drive the full lamp.</p>
+<h3>Check the DC supply and terminals</h3>
+<ol>
+<li><b>Verify the adapter.</b> Use a covered breakout with separate test points. Meter black lead in COM, red in V/Ω, DC volts above 5 V. With power off, clip black to the presumed negative and red to positive. Keep the clips apart. Energize only the adapter and read the meter.</li>
+<li><b>Expect about +5 V within the device specifications.</b> A minus sign means the assumed polarity is reversed. Unplug before touching the leads. Stop if the voltage or polarity is uncertain. Label both wires. Never use current mode across the supply.</li>
+<li><b>With power removed,</b> finish the input wiring on page 5. Follow the terminal strip length and torque. Use ferrules where specified. No loose strands, bare wire outside clamps or solder-tinned ends under screws. Tug lightly. Fit the 2 A fuse and close the case.</li></ol>
+<h3>Connect from your phone or laptop</h3>
+<div class="route" aria-label="Join the controller hotspot, configure home Wi-Fi, then reach the lamp through your home network"><div>1 &nbsp; Controller hotspot<br><b>WLED-AP</b></div><div>2 &nbsp; Enter home Wi-Fi<br><b>Save &amp; Connect</b></div><div>3 &nbsp; Home network<br><b>Lamp name or IP</b></div></div>
+<ol>
+<li><b>Power the controller.</b> On a factory WLED build, join <b>WLED-AP</b> with <code>wled1234</code>. Use the vendor label for custom settings. Stay connected despite a no-internet warning. Open <code>http://4.3.2.1</code> if the welcome screen stays closed.</li>
+<li><b>Choose WiFi Setup</b> or Config → WiFi &amp; Network. Scan for a trusted 2.4 GHz network. Enter its name and password. Leave DHCP enabled. Set mDNS to <code>blossom-desk</code> or <code>blossom-wall</code>. Give the fallback access point its own strong password.</li>
+<li><b>Save &amp; Connect.</b> Rejoin your home network. Open <code>http://blossom-desk.local</code> or <code>http://blossom-wall.local</code>. If that fails, find the assigned address in the router’s device list or WLED app. Bookmark it. The setup address works only on the controller’s AP.</li></ol>
+<aside class="tip"><strong>Keep control local.</strong> Use a trusted network, avoid port forwarding and change default update credentials in Security &amp; Updates. A settings PIN does not secure all control traffic. Save credentials privately. Keep Sync off during setup.</aside>
+<p class="fine">No WLED installed? Use the controller maker’s firmware and flashing method for that exact board. Disconnect the strip and external supply for USB flashing. Recheck the pin mapping and page 7 after any flash or reset.</p>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>06 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="settings" aria-labelledby="title-settings">
+<header><a href="#contents">Blossom  /  Manual</a><span>WLED   /   Controller only</span></header>
+<article>
+<h2 id="title-settings">Set the current limit first</h2>
+<p class="lead">Open Config → LED &amp; Hardware. Some versions call it LED Preferences. This manual uses the WLED 16.0.1 web interface as a reference.</p>
+<table class="dense">
+<thead><tr><th>Control</th><th>Set for this lamp</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>Enable automatic brightness limiter</td><td><b>On</b></td><td>WLED estimates demand and reduces brightness. Keep this enabled.</td></tr>
+<tr><td>Use per-output limiter</td><td>Off for this single output</td><td>Use the global field below. If firmware forces an output limit, set its PSU field to 850 mA too.</td></tr>
+<tr><td>Maximum PSU Current</td><td><b>850 mA</b></td><td>Enter 850, even though the adapter label says 3 A. Save and check it persists.</td></tr>
+<tr><td>LED output type</td><td>WS281x RGB</td><td>One 1D digital output for the whole chain. No second output or matrix.</td></tr>
+<tr><td>mA/LED</td><td>Custom, 60 mA¹</td><td>Conservative for typical 5 V WS2812B. Do not choose the 12 V or eco profile to gain brightness.</td></tr>
+<tr><td>Color Order</td><td>GRB initially</td><td>Verify pure red, green and blue. A consistent swap points to this field.</td></tr>
+<tr><td>Start / Length</td><td>0 / <b>78</b></td><td>Send one stream for pixels 0 through 77. A two-pixel test strip uses its first two values.</td></tr>
+<tr><td>GPIO</td><td>Board’s data pin</td><td>Dig-Uno v4 LED1 example only, GPIO 2. Check for pin conflicts before saving.</td></tr>
+<tr><td>Reversed / Skip first LEDs</td><td>Off / 0</td><td>Reverse individual segments later. Leave the whole output forward.</td></tr>
+<tr><td>Turn LEDs on after power up/reset</td><td>Off during setup</td><td>Set bootup brightness to 16 out of 255 and apply preset at boot to 0 (none).</td></tr></tbody></table>
+<p class="fine">¹ Use a higher value if required by the strip maker. If your firmware lacks a supported limiter, stop and use a compatible version or controller. The current estimate cannot detect shorts.</p>
+<h3>Save, reopen and verify</h3>
+<p>Choose Save. Allow a restart, reconnect and read the values back. In Segments, use one segment from Start 0 to Stop 78. Set Effects to Solid, master brightness near 5% and power off in the interface. Disconnect the adapter before wiring.</p>
+<aside class="warn"><strong>Before connecting any LEDs</strong> Confirm 5 V output polarity at insulated test points using the DC volts procedure on page 6. Follow the maker’s instructions if a relay switches output power. Remove power again before attaching the test strip.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>07 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="sample" aria-labelledby="title-sample">
+<header><a href="#contents">Blossom  /  Manual</a><span>Prepare   /   Practice strip</span></header>
+<article>
+<h2 id="title-sample">Prove the setup with two pixels</h2>
+<p class="lead">Use an offcut from the same reel. Make a separate removable test lead. Keep the final lamp cable free so it can pass through the shell later.</p>
+<figure><img src="guide/cut.svg" alt="Two test pixels between two marked cut lines. Arrows from DIN to DOUT."></figure>
+<ol>
+<li><b>Unplug the adapter and disconnect the output.</b> Find the arrows on the tape. DIN or DI is where data enters. Cut through the marked copper pad centers after two LEDs. Keep usable copper on both pieces. Use the strip’s actual pad labels.</li>
+<li><b>Prepare three wires.</b> Label both ends. Strip only enough insulation for each pad, usually 1–2 mm. Twist the strands. Secure the strip flat on a heatproof surface away from printed parts. Slide on any insulating sleeves first.</li>
+<li><b>Make the joints.</b> With extraction and eye protection, add electronics flux and a thin film of solder to each wire and pad. Lay wire flat on pad. Briefly reflow both, lift the tip and hold still until set. Let it cool. Stop if the copper lifts or insulation retreats.</li></ol>
+<figure><img src="guide/solder.svg" alt="A clean wetted solder joint beside a bridge between pads and a loose strand. Rework either fault."></figure>
+<p><b>Inspect, insulate and test.</b> Apply the unpowered checks on page 13 to this short strip. Cover exposed joints and the unused end. Connect as on page 5 while unplugged. Power up, turn on the LEDs in WLED and try Solid red, green and blue at 5%. Both pixels should follow.</p>
+<aside class="tip"><strong>Try the lens now.</strong> Rest the strip on edge alongside the sample rail. Hold the lens over it to check diffusion, tint and bright dots. The sample has no wire holes. Unplug and disconnect the short strip before proceeding. If either LED fails, use page 20.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>08 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="rails" aria-labelledby="title-rails">
+<header><a href="#contents">Blossom  /  Manual</a><span>LED placement   /   Front</span></header>
+<article>
+<h2 id="title-rails">Cut six strips and mark DIN</h2>
+<p class="lead">Set the tray rails-up, as you will see it from the front. Match the top curve to the drawing and mark TOP on removable tape. Run 1 starts near the bottom.</p>
+<div class="map">
+<div><img id="frontmap" src="guide/rails.svg" alt="Front view with 13 pixels per run. Starting at the lower right, the runs go counterclockwise. Odd runs point inward, even runs outward.">
+<div class="interact" hidden><b>Locate a run on the front map</b><div><button type="button" aria-pressed="true" data-run="0">All</button><button type="button" aria-pressed="false" data-run="1">1</button><button type="button" aria-pressed="false" data-run="2">2</button><button type="button" aria-pressed="false" data-run="3">3</button><button type="button" aria-pressed="false" data-run="4">4</button><button type="button" aria-pressed="false" data-run="5">5</button><button type="button" aria-pressed="false" data-run="6">6</button></div>
+<p id="readout" aria-live="polite">All six runs shown. This guide does not connect to the lamp.</p></div>
+</div>
+<div class="key"><h4>Read the map</h4><p>The colored line is the adhesive back. Blocks show where the LEDs face. Triangles show the printed data arrows. Rings mark wire ports.</p>
+<p><b>Outer to inner</b><br><span class="run" style="--color:#007969">1</span><span class="run" style="--color:#824B9E">3</span><span class="run" style="--color:#AC6600">5</span></p>
+<p><b>Inner to outer</b><br><span class="run" style="--color:#325AA9">2</span><span class="run" style="--color:#C24735">4</span><span class="run" style="--color:#336F81">6</span></p>
+<p>Mark the input of every piece with its run number before you turn it.</p>
+</div></div>
+<ol>
+<li><b>Count the packages.</b> Cut six pieces of exactly 13 LEDs at the marked pads. Each should be about 216.7 mm. Check that the cuts retain pads and no bulky factory join falls on a curve. Keep the backing liner on.</li>
+<li><b>Dry-fit the outside end first.</b> Center the outer cut by its oval port. Follow the curved rail to the straight section, around the rounded turn and toward the inner port. Stand the tape on its long edge with the LEDs facing across the channel.</li>
+<li><b>Match the arrows.</b> Rotate alternate pieces 180° in their own plane so the emitting side stays visible. Fit every piece before bonding. Never twist, crease or stretch the PCB, bend across a chip or force a turn tighter than its rating.</li></ol>
+<aside class="tip"><strong>Need an actual-size map?</strong> Print page 1 of the <a href="Desk/Desk_build/Bench_maps_A4.pdf">desk</a> or <a href="Wall/Wall_build/Bench_maps_A4.pdf">wall</a> Bench_maps_A4.pdf at 100% on A4. Check its 50 mm bar. This manual’s illustrations are reduced.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>09 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="cord" aria-labelledby="title-cord">
+<header><a href="#contents">Blossom  /  Manual</a><span>Cable   /   Choose your shell</span></header>
+<article>
+<h2 id="title-cord">Thread the cable before soldering</h2>
+<p class="lead">Start with a loose, unpowered three-core lead. Leave the plug or connector outside. Work from the open front of the shell with the bottom toward you.</p>
+<figure><img src="guide/feed.svg" alt="Lower shell, front view. The desk feed travels from a rear opening on the left to run 1. The wall feed comes in at bottom center."><figcaption>Gold indicates jacket up to the tie. Mint shows the route toward the first port. Lengths are approximate paths inside the shell. Add enough to reach the pads and lift the tray for service.</figcaption></figure>
+<div class="pair">
+<div><h4>Desk  /  rear entry</h4><p>Feed through the 8.4 × 5.8 mm rear opening. Aim for a jacket no thicker than 3.5 mm. Bend gently along the lower lobe past the two small slots. Keep the tie lock on the back, clear of the stand.</p></div>
+<div><h4>Wall  /  bottom entry</h4><p>Test the cord coupon first. Use a jacket up to 3.4 mm diameter. Feed up the center slot. Fit the lock completely inside the 15 × 6.4 × 5.2 mm rear recess. Check the back against a flat surface.</p></div></div>
+<figure><img src="guide/tie.svg" alt="Cross-section through a miniature tie around a jacket. The desk lock stays outside. The wall lock must fit behind the rear plane."></figure>
+<ol>
+<li><b>Remove burrs.</b> Loop the tie through both slots and around intact jacket. For the wall version, use a strap up to 2.5 mm wide and 1 mm thick. Tighten until a gentle pull cannot move the jacket. Avoid crushing it. Trim the tail flush.</li>
+<li><b>Fan out the insulated cores after the tie.</b> If removing outer jacket, protect the inner insulation. Route flat beneath the tray. Test that the tray sits on the ledge, then lift it and pass the loose ends through run 1’s outer port from back to front.</li></ol>
+<aside class="warn"><strong>If it does not fit</strong> Choose thinner insulation with the same electrical rating and repeat the fit check. Never shave the jacket at the tie, downsize power conductors to force a fit or trap a wire under the shell.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>10 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="rear" aria-labelledby="title-rear">
+<header><a href="#contents">Blossom  /  Manual</a><span>Jumper layout   /   Rear</span></header>
+<article>
+<h2 id="title-rear">Link the six runs in one chain</h2>
+<p class="lead">Turn the tray left to right like a book. Keep the TOP label at the top. Each number here marks an end of a strip. Each dark line represents three insulated wires.</p>
+<div class="map"><img src="guide/jumpers.svg" alt="Rear view with the input at lower center, short links from runs 1 to 2, 3 to 4 and 5 to 6, two outer links and a free end on run 6.">
+<div class="key"><h4>Follow the arrows</h4><p><b>IN</b> is the feed from the shell. Follow the run on the front, then find its other port by number here.</p>
+<p>Each arrow takes data from the preceding DOUT to the next DIN. Send +5 V and GND through the same two ports.</p>
+<p><b>END</b> is open. Insulate all three final pads separately. No return loop.</p></div></div>
+<table class="dense">
+<thead><tr><th>Link</th><th>Ports to use</th><th>Route on the back</th><th>Path only</th></tr></thead>
+<tbody>
+<tr><td>1 to 2</td><td>1 DOUT to 2 DIN</td><td>Inner, around hexagon</td><td>33 mm</td></tr>
+<tr><td>2 to 3</td><td>2 DOUT to 3 DIN</td><td>Outer, follow the curve</td><td>102 mm</td></tr>
+<tr><td>3 to 4</td><td>3 DOUT to 4 DIN</td><td>Inner, around hexagon</td><td>33 mm</td></tr>
+<tr><td>4 to 5</td><td>4 DOUT to 5 DIN</td><td>Outer, follow the curve</td><td>102 mm</td></tr>
+<tr><td>5 to 6</td><td>5 DOUT to 6 DIN</td><td>Inner, around hexagon</td><td>33 mm</td></tr></tbody></table>
+<p><b>Measure before cutting.</b> Lay thread along each path, through the ports and up to the pads on both sides. Add a small relaxed bend at each end. Cut two power wires and one data wire per link. Label both ends. The table gives port-to-port distances only.</p>
+<aside class="tip"><strong>Keep the openings clear.</strong> Use page 2 of your Bench_maps_A4.pdf for a full-size rear view. Keep bundles in their channels. A shortcut across an opening will be visible and can keep the tray from seating.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>11 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="join" aria-labelledby="title-join">
+<header><a href="#contents">Blossom  /  Manual</a><span>Electronics   /   Unplugged</span></header>
+<article>
+<h2 id="title-join">Solder one link at a time</h2>
+<p class="lead">Work with the power lead disconnected at the controller. Support both parts side by side. Keep a heatproof work surface under each loose strip end.</p>
+<figure><img src="guide/join.svg" alt="Three insulated wires from a preceding output to the following input. Power and ground cross in this example because the labels change position."><figcaption>Example pad layout only. The opposite strip orientation can reverse pad order. Trace each printed label, regardless of wire color or which pad is on top.</figcaption></figure>
+<table class="dense">
+<thead><tr><th>Wire</th><th>Run 1 input</th><th>Each of five links</th><th>Wrong connection to avoid</th></tr></thead>
+<tbody>
+<tr><td>Positive</td><td>+5 V to +5 V</td><td>+5 V to +5 V</td><td>Positive to data or to ground</td></tr>
+<tr><td>Data</td><td>DATA to DIN</td><td>DOUT to next DIN</td><td>Two inputs or two outputs together</td></tr>
+<tr><td>Return</td><td>GND to GND</td><td>GND to GND</td><td>Missing ground between runs</td></tr></tbody></table>
+<h3>From the feed to the last strip</h3>
+<ol>
+<li><b>Start at the feed.</b> Tin the input pads and threaded wires as on page 8. Match labels, solder clear of the tray, check for bridges and tug gently once cool.</li>
+<li><b>Thread the next bundle.</b> Feed both ends up through the paired ports on page 11. Solder from run 1 OUT to run 2 IN. Use page 13 to check each link before insulating. Repeat through run 6.</li>
+<li><b>Insulate before bonding.</b> Cover bare joints with thin, compatible insulating material, clear of emitters. Cover the final pads individually. Recheck the arrows. Secure the wires with slack at each pad.</li>
+<li><b>Stick the strips.</b> Clean the rails with a PLA-safe cleaner and let dry. Peel a little liner at a time, start at the outside port and press the flexible backing between chips onto the vertical rail. Keep the tape below the rim. Follow the adhesive’s dwell time.</li></ol>
+<aside class="tip"><strong>If the tape lifts</strong> Remove power and correct the fit or backing adhesive. Avoid thick foam, hot glue, metal fasteners and blobs over the LEDs. Do not rely on the diffuser to hold a springing strip down.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>12 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="meter" aria-labelledby="title-meter">
+<header><a href="#contents">Blossom  /  Manual</a><span>Electronics   /   Unplugged</span></header>
+<article>
+<h2 id="title-meter">Check the harness with a meter</h2>
+<p class="lead">Disconnect the adapter and unplug the lamp harness from the controller. Let stored charge dissipate. Use continuity or resistance only on an unpowered, isolated circuit.</p>
+<h3>Check the meter first</h3>
+<p>Black lead in COM and red in V/Ω. Select continuity. Touch tips together and note the beep or low resistance. With tips apart expect open circuit, often shown as OL. If either check fails, do not trust the readings.</p>
+<table class="dense">
+<thead><tr><th>Measure</th><th>Where the probes go</th><th>Expected result</th></tr></thead>
+<tbody>
+<tr><td>Loose lead</td><td>Both ends of the same wire, then each pair of different wires before soldering</td><td>Low resistance end to end. Different wires are open. Mark both ends now.</td></tr>
+<tr><td>Power rails</td><td>Feed +5 V to +5 V at the far end. Repeat for GND.</td><td>Each power rail has a continuous path. If open, trace one junction at a time.</td></tr>
+<tr><td>Data lead</td><td>Controller-end data wire to run 1 DIN, then each previous DOUT to next DIN</td><td>Low resistance across each jumper. Never expect continuity through an LED chip.</td></tr>
+<tr><td>Shorts</td><td>Between +5 V and GND, then each data joint to its neighboring rails</td><td>No persistent near-zero reading. Electronics may cause a brief beep or direction-dependent reading. Inspect any doubt before powering.</td></tr>
+<tr><td>Connector</td><td>Trace from the board-side pin labels to strip labels with both ends isolated</td><td>Every pin maps correctly. Mating connector faces can look mirrored.</td></tr></tbody></table>
+<h3>Last check before plugging in</h3>
+<ul class="check">
+<li>Inspect under bright light for loose strands, pinched insulation, solder bridges, lifted pads and reversed arrows. Protect all exposed joints after probing.</li>
+<li>Check the correct 2 A fuse, 5 V adapter, common ground, GPIO and saved 850 mA limiter. Confirm the output is off at startup. Remove meter clips and conductive tools.</li>
+<li>Lay the tray on an insulating surface with no metal beneath. Keep the lens loose and all pixels visible. With power disconnected, fit the keyed lead to the controller and secure the enclosure.</li></ul>
+<aside class="warn"><strong>Stop on an unexplained reading.</strong> A continuity beep alone cannot prove a populated strip is safe. If resistance stays near zero across rails, isolate the last link you added and inspect it. Do not try power to find a short.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>13 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="test" aria-labelledby="title-test">
+<header><a href="#contents">Blossom  /  Manual</a><span>Commission   /   Supervise</span></header>
+<article>
+<h2 id="title-test">Verify the light before sealing</h2>
+<p class="lead">Keep the adapter within reach. Test flat, away from flammable material. Look from an angle or through the loose diffuser. Avoid looking into exposed bright LEDs.</p>
+<ol>
+<li><b>Power the controller.</b> Expect the strip to stay off with the page 7 settings. Recheck the limiter and 78-pixel count. Set a single segment from 0 to 78, choose Solid and start at about 5% master brightness. Turn the LEDs on.</li>
+<li><b>Try one color at a time.</b> Select the primary color slot. Try pure red, green and blue. Each should fill all six runs. For a uniform color swap, adjust Color Order and save. A single wrong run suggests a hardware or tape difference.</li>
+<li><b>Watch the chain.</b> Try a slow Chase effect. Confirm movement follows the arrows through all 78 pixels. If the pattern stops, note the last good pixel and first bad one. Power down before inspecting that junction.</li></ol>
+<table class="dense">
+<thead><tr><th>First dark run</th><th>First pixel index</th><th>Check first while unplugged</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>Controller output, ground and DIN at the bottom feed</td></tr>
+<tr><td>2</td><td>13</td><td>Run 1 to 2, inner jumper</td></tr>
+<tr><td>3</td><td>26</td><td>Run 2 to 3, outer jumper</td></tr>
+<tr><td>4</td><td>39</td><td>Run 3 to 4, inner jumper</td></tr>
+<tr><td>5</td><td>52</td><td>Run 4 to 5, outer jumper</td></tr>
+<tr><td>6</td><td>65</td><td>Run 5 to 6, inner jumper</td></tr></tbody></table>
+<h3>Test temperature in stages</h3>
+<p>Try the intended color and brightness under the 850 mA cap. Check after 1, 5, 15 and 30 minutes and until temperatures stabilize. Use a non-contact thermometer on the case, connectors, cord and housing. Inspect the strips with power off. Stay within every component’s published limits.</p>
+<p>Unplug, rest the lens loosely in place and repeat. Check for light leaks and bright dots. Repeat again after full cure in the final position. These intervals are observation points, never a safety certification.</p>
+<aside class="warn"><strong>Disconnect immediately</strong> Stop for odor, rapid heating, softening, discoloration, buzzing, resets or flicker. Let everything cool. Find the fault before retesting. Do not leave this prototype operating unattended.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>14 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="close" aria-labelledby="title-close">
+<header><a href="#contents">Blossom  /  Manual</a><span>Assembly   /   Both versions</span></header>
+<article>
+<h2 id="title-close">Seat the tray and close the face</h2>
+<p class="lead">Allow the lamp to cool. Unplug the supply and remove the external controller connection. Put the shell on a clean, flat surface with the opening up.</p>
+<ol>
+<li><b>Check the wire space.</b> Match the TOP marks. Tuck the five bundles into their paths on the back of the tray. Keep the tie head outside the wiring cavity. Lower the reflector evenly, with the LEDs facing across each channel. Stop if it rocks, springs up or needs pressure.</li>
+<li><b>Fit the lens dry.</b> Turn the printed diffuser over so its smooth face points out. Align all seven openings. The shallow skirt should meet the rails and the face should sit evenly just proud of the black edge. Check that no tape or solder touches the lens.</li>
+<li><b>Retain the tray.</b> Lift it carefully. Apply small, separated dabs of electronics-safe neutral-cure silicone to the clean black ledge, spaced around the perimeter. Seat the tray again. Keep adhesive out of ports, wiring and optical surfaces. Let it cure as directed.</li>
+<li><b>Retain the lens.</b> Apply small dabs at several rim contact points. Seat it flat, wipe stray material as directed by the manufacturer and hold gently with low-tack tape. Leave flat, unpowered and ventilated until fully cured. Surface skinning alone is insufficient.</li></ol>
+<aside class="tip"><strong>Check retention before lifting.</strong> Remove temporary tape. Over a padded surface, support the black shell and gently tip it upright. Watch the tray and lens for movement. If either shifts, set it down and correct the bond before using or hanging it.</aside>
+<h3>Desk version  /  seat both lobes</h3>
+<div class="pair"><figure><img src="Desk/Desk_build/lamp.png" alt="CAD view of the desk lamp in its cradle."><figcaption>Desk build · 112 × 74 mm foot · 210 mm tall</figcaption></figure>
+<div><p>Place the sole on a level desk, taller lip behind the lamp. Lower the two bottom curves together into the cradle. The lead must pass behind the lamp without lifting it.</p>
+<p>Support the controller separately. Leave slack and check for wobble, sliding or tipping before reconnecting. Keep away from edges and pull hazards. Lift the lamp and stand separately.</p></div></div>
+<p><b>Wall version</b> &nbsp; Omit the stand. Continue on page 16. For the desk version, repeat the temperature check on page 14 in the final position, then go to page 17.</p>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>15 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="mount" aria-labelledby="title-mount">
+<header><a href="#contents">Blossom  /  Manual</a><span>Installation   /   Wall only</span></header>
+<article>
+<h2 id="title-mount">Hang the shell on both screws</h2>
+<p class="lead">Use a suitable indoor vertical wall away from seating, beds, impact and overhead positions. The two keyholes have no lift-off lock. Test low over a padded surface first.</p>
+<figure><img src="guide/mount.svg" alt="Side view of a 3.4 mm gap under the pan head. Align each wide opening with its screw and lower the shell until the shank enters the neck."><figcaption>Diagram only. As the shell moves down, each stationary screw appears to move up into the narrow slot.</figcaption></figure>
+<table class="dense wide">
+<thead><tr><th>Hardware</th><th>Required fit</th></tr></thead>
+<tbody>
+<tr><td>2 matching pan heads</td><td>Shank Ø3.5–4.0 mm, head Ø7.4–8.0 mm, head height up to 3.2 mm. Flat underside. Avoid countersunk screws.</td></tr>
+<tr><td>Centers and gap</td><td>140 mm apart, level. Leave 3.4 mm from the finished wall to the underside of each head. Allow at least 15 mm clear above the lamp.</td></tr></tbody></table>
+<ol>
+<li><b>Choose fixings.</b> Weigh the finished lamp. Match anchors, screw length, drill size and depth to the substrate and load per the fixing manufacturer. Check for hidden wires and pipes. If unsure, use a qualified installer.</li>
+<li><b>Mark the wall.</b> Print <a href="Wall/Wall_build/Drilling_template_A4.pdf">Drilling_template_A4.pdf</a> or <a href="Wall/Wall_build/Drilling_template_Letter.pdf">Drilling_template_Letter.pdf</a> at actual size. Check the 50 mm bar and 140 mm spacing. Face the text toward you with UP vertical. The holes sit 59 mm left and 81 mm right of center. Do not center the screw pair on the lamp.</li>
+<li><b>Test both screws.</b> Level, mark and install the anchors and screws as directed. Use the printed screw sample on each head, wide opening below the slot. Adjust the gap if necessary. Reject binding, cracked shoulders or loose fixings.</li>
+<li><b>Hang while unplugged.</b> Hold the shell with the lead down. Place both large openings over the heads. Lower the shell 9–10 mm. Support it while checking both sides are seated and the rear is flush. Route slack downward and support the cable and controller separately.</li></ol>
+<aside class="tip"><strong>After installation</strong> Repeat the supervised test on page 14. To remove, unplug, support the shell, lift both sides until the heads clear the narrow slots, then pull straight out. Never lift by the face or cable.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>16 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="operate" aria-labelledby="title-operate">
+<header><a href="#contents">Blossom  /  Manual</a><span>Controls   /   Everyday use</span></header>
+<article>
+<h2 id="title-operate">Save a warm, steady light</h2>
+<p class="lead">Open the bookmarked local address. On a phone, use the tabs at the bottom. On a wide display, PC Mode can show several panels at once.</p>
+<figure><img src="guide/controls.svg" alt="Control landmarks showing master brightness, Power, Timer, Peek, Info, Config and the four main panels."><figcaption>Control locations are simplified. Peek previews data sent by WLED. It cannot confirm that the physical LEDs responded.</figcaption></figure>
+<ol>
+<li><b>Start with one segment.</b> In Segments, expand segment 0. Set Start LED 0 and Stop LED 78, or LED count 78. Use grouping 1, spacing 0, offset 0, Reverse off and Mirror off. Confirm with the check mark. Turn on and select this segment.</li>
+<li><b>Choose a steady color.</b> Set master brightness low, turn on Power and select Effects → Solid. In Colors choose the first color slot and select a pale amber near the center of the wheel. If RGB entry is available, try R 255, G 165, B 90. Adjust by eye under the actual lens.</li>
+<li><b>Find a comfortable level.</b> Start around 5–10% on the master slider. If the color changes but the lamp stays dim, check segment brightness and the selected color’s brightness. The current limiter may also reduce output. Keep it enabled.</li>
+<li><b>Create a preset.</b> Open Presets → + Preset or Create Preset. Name it <b>Warm desk</b>. Choose Use current state, Include brightness and Save segment bounds. Leave Checked segments only off. Save to an unused ID, for example 1, and record it.</li>
+<li><b>Prove you can return.</b> Change the color, then tap Warm desk. Verify the original color, brightness and full 78-pixel span return. Save this preset before trying multiple segments.</li></ol>
+<div class="pair">
+<div><h4>Everyday off</h4><p>Tap Power. The controller and strip can still draw power. Unplug the adapter before service or if leaving the lamp unattended.</p></div>
+<div><h4>Optional startup</h4><p>After testing, set Apply preset at boot to the saved ID in LED &amp; Hardware. Use a dim preset. Restart under supervision. For a dark start use ID 0 and disable power-up lighting.</p></div></div>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>17 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="segments" aria-labelledby="title-segments">
+<header><a href="#contents">Blossom  /  Manual</a><span>Controls   /   Six runs</span></header>
+<article>
+<h2 id="title-segments">Make the light travel outward</h2>
+<p class="lead">Each physical strip becomes one WLED segment. Data still follows the soldered chain. Reversing alternate segments in software makes their motion point the same way.</p>
+<table class="dense">
+<thead><tr><th>Run</th><th>WLED ID¹</th><th>Start LED</th><th>Stop LED</th><th>Pixel indices</th><th>Reverse</th></tr></thead>
+<tbody>
+<tr><td><span class="run" style="--color:#007969">1</span></td><td>0</td><td>0</td><td>13</td><td>0–12</td><td>Yes</td></tr>
+<tr><td><span class="run" style="--color:#325AA9">2</span></td><td>1</td><td>13</td><td>26</td><td>13–25</td><td>No</td></tr>
+<tr><td><span class="run" style="--color:#824B9E">3</span></td><td>2</td><td>26</td><td>39</td><td>26–38</td><td>Yes</td></tr>
+<tr><td><span class="run" style="--color:#C24735">4</span></td><td>3</td><td>39</td><td>52</td><td>39–51</td><td>No</td></tr>
+<tr><td><span class="run" style="--color:#AC6600">5</span></td><td>4</td><td>52</td><td>65</td><td>52–64</td><td>Yes</td></tr>
+<tr><td><span class="run" style="--color:#336F81">6</span></td><td>5</td><td>65</td><td>78</td><td>65–77</td><td>No</td></tr></tbody></table>
+<p class="fine">¹ Expected IDs when starting from segment 0. Use the start and stop values to identify each range. Stop LED is exclusive. If the field says LED count instead, enter <b>13 for every row</b>.</p>
+<ol>
+<li><b>Shorten the original segment.</b> In Segments, expand segment 0. Change Stop from 78 to 13, confirm and turn on Reverse Direction. The segment covers pixels 0–12. Do not leave another 0–78 segment overlapping these six.</li>
+<li><b>Add five more.</b> Use + Add Segment for each remaining row. Set its boundaries and confirm with the check mark. Set Reverse as shown. Leave grouping at 1, spacing and offset at 0, Mirror off. Keep the physical LED output’s Reversed option off.</li>
+<li><b>Check the mapping.</b> Select only one segment at a time and apply a distinct Solid color. Check it lights exactly the matching rail on page 9. The selection checkboxes control which segments receive edits. Each segment also has an independent power button.</li>
+<li><b>Animate.</b> Turn on and select all six. Try a slow directional effect such as Wipe, with a dim amber first color and dark background. Adjust speed together. Watch whether each run starts near the center. Effects with random direction may not move together.</li>
+<li><b>Save as Outward.</b> Use a new ID, for example 2. Include brightness and segment bounds. Switch between Warm desk and Outward and check the segment count each time.</li></ol>
+<aside class="tip"><strong>Restore a single span.</strong> If old ranges remain, remove the extra segments with their trash controls. Set segment 0 back to Start 0, Stop 78, Reverse off and Solid. Save the corrected state with bounds. Never move the physical strip to fix only an animation direction.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>18 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="extras" aria-labelledby="title-extras">
+<header><a href="#contents">Blossom  /  Manual</a><span>Controls   /   Optional</span></header>
+<article>
+<h2 id="title-extras">Timers, a button and backups</h2>
+<p class="lead">These controls are optional. Begin with a working Warm desk preset and record its ID. Keep the controller on a trusted local network.</p>
+<h3>Fade out after 20 minutes</h3>
+<p>In Config → LED &amp; Hardware, find Timed light. Set Default duration to 20 minutes, Default target brightness to 0 and Mode to Fade. Save. Recall Warm desk and tap Timer in the top bar. Try a one-minute duration first to see the fade, then restore 20. A timer leaves the electronics powered.</p>
+<h3>Use a controller’s built-in button</h3>
+<ol>
+<li><b>Identify the user button.</b> Use a documented WLED pushbutton. Avoid RESET, EN and BOOT. If the board has no supported button, keep using the web controls. No extra wires are required.</li>
+<li><b>Check its input.</b> In LED &amp; Hardware → Buttons, verify the vendor’s GPIO and Pushbutton type. Keep the maker’s pin and pull-up settings. The Dig-Uno v4 pinout lists GPIO 37 for its WLED button. Confirm the board version and existing assignments.</li>
+<li><b>Choose actions.</b> In Config → Time &amp; Macros → Button Action Presets, select that button. Keep the normal short-press power toggle if available. Set Double press to the Warm desk ID. Save and test. Avoid long holds that may invoke recovery functions.</li></ol>
+<h3>Recall a preset at a set time</h3>
+<p>In Time &amp; Macros enable Get time from NTP server, select the local time zone and save. Check Info against a clock. Under Time-Controlled Presets, add a regular timer, choose the days, hour, minute and preset ID, enable it and save. Test a few minutes ahead while present, then disable the test. Avoid automatic starts when nobody is there.</p>
+<h3>Back up before changing settings</h3>
+<p>In Config → Security &amp; Updates → Backup &amp; Restore, use <b>Backup presets</b> and <b>Backup configuration</b>. Save both JSON files privately with the lamp name and date. Keep passwords separately. Configuration may contain network details.</p>
+<aside class="tip"><strong>After a restore, reset or firmware update</strong> Disconnect the LEDs first. Use the matching restore field for each backup on compatible hardware. Restoring can replace current settings. Verify the 850 mA limit, GPIO, output count, length and boot behavior before reconnecting.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>19 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="faults" aria-labelledby="title-faults">
+<header><a href="#contents">Blossom  /  Manual</a><span>Service   /   Diagnostics</span></header>
+<article>
+<h2 id="title-faults">Find the first point of failure</h2>
+<p class="lead">Use the simplest working setup as a reference. Start with one segment and dim Solid. Unplug before touching a connector, lifting the tray or using continuity mode.</p>
+<table class="wide dense">
+<thead><tr><th>Symptom</th><th>What to check, in order</th></tr></thead>
+<tbody>
+<tr><td>No controller or Wi-Fi</td><td>Check adapter label and polarity, fuse continuity out of circuit, input clamp and case indicators. If already paired, look in the router device list. The setup AP may disappear after joining.</td></tr>
+<tr><td>Cannot open controls</td><td>Use the current IP address on the same trusted network. Try HTTP. Guest isolation, mobile data or a VPN may block local discovery. On WLED-AP only, use 4.3.2.1.</td></tr>
+<tr><td>Controller responds, all dark</td><td>Check master Power, brightness, segment power, Solid and range 0–78. Confirm the physical output and GPIO. Unplug and check ground, DIN direction and voltage using page 6. Try the proven sample alone.</td></tr>
+<tr><td>Stops at a junction</td><td>Check length 78, segment boundaries and Skip 0. Use page 14 to find the first dead run. Inspect all three wires, especially DOUT to DIN. The last lit pixel may have a damaged data output.</td></tr>
+<tr><td>Stops mid-strip</td><td>Rule out a dark effect or incorrect bounds. Inspect the preceding chip and copper at the curve. Replace the damaged run with 13 matching pixels and retest before sealing.</td></tr>
+<tr><td>Colors wrong or uneven</td><td>If all channels swap consistently, correct Color Order. If the far end yellows or dims under load, reduce brightness and check ground, power connections and cable drop. Never raise the supply voltage.</td></tr>
+<tr><td>Flicker, resets or heat</td><td>Switch off and unplug. Check for shorts, loose connections, thin conductors or a long data lead. Keep the controller close. Retest the small strip first. Stop if symptoms return.</td></tr>
+<tr><td>Lens lifts or spots show</td><td>Power down. Check for crossed wires, raised joints or tape peeling off its rail. Compare a different diffuser sample over the same LEDs. Refit only after correcting the cause.</td></tr>
+<tr><td>Wall moves or rattles</td><td>Remove the lamp immediately. Check the anchors, head size, both necks, gap, tie recess and cable tension. Replace cracked prints and retest low. Do not pack the slots with glue.</td></tr></tbody></table>
+<aside class="warn"><strong>A blown fuse is a warning.</strong> Unplug, locate and resolve the fault before fitting an identical 2 A DC fuse. Never bypass it. If the cause is unknown or a replacement opens, stop and have the circuit checked by a qualified person.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>20 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="record" aria-labelledby="title-record">
+<header><a href="#contents">Blossom  /  Manual</a><span>Service   /   Reference</span></header>
+<article>
+<h2 id="title-record">Keep a build record</h2>
+<p class="lead">Print this page for each lamp. Keep credentials in a password manager. Save this sheet with your settings backups so another person can identify the hardware.</p>
+<div class="record"><div>Desk or wall  /  assembly date</div><div>Controller model and board revision</div><div>Output label  /  GPIO  /  WLED version</div><div>Local hostname or IP address</div><div>Strip model  /  channel order</div><div>Supply rating  /  fuse  /  limiter checked</div><div>Warm desk ID  /  Outward ID</div><div>Preset and configuration backup date</div><div>Heat check  /  duration and observations</div><div>Wall fixings or stand inspection  /  date</div></div>
+<h3>Care and repairs</h3>
+<p>Unplug and let the lamp cool. Wipe with a soft dry cloth. Keep away from damp, radiators and direct sun. Check the cord, tie, adhesive, connectors and support after moving the lamp and periodically during use. Take it out of service if anything loosens, cracks or discolors.</p>
+<p>For access, remove the lamp from its support and place it face up. Use a plastic tool to release the cured silicone dabs without levering against the thin lens or pulling wires. If bonded firmly, stop before cracking the part. After a repair, repeat pages 13–16 as applicable.</p>
+<h3>Project files and technical references</h3>
+<p>Use the <a href="Start_here.pdf">A1 print overview</a>, <a href="Filaments.pdf">filament list</a> and the Desk or Wall folder for the 3MFs, print guide and CAD. Each build folder contains <b>Bench_maps_A4.pdf</b>. Use only the dedicated wall drilling template at actual size.</p>
+<p><b>WLED</b> &nbsp; <a href="https://kno.wled.ge/basics/getting-started/">Quick start</a> · <a href="https://kno.wled.ge/basics/web-ui/">Web controls</a> · <a href="https://kno.wled.ge/features/settings/">Settings</a> · <a href="https://kno.wled.ge/features/segments/">Segments</a> · <a href="https://kno.wled.ge/features/presets/">Presets</a> · <a href="https://kno.wled.ge/advanced/wiring/">Wiring</a></p>
+<p><b>QuinLED</b> &nbsp; <a href="https://quinled.info/quinled-dig-uno/">Dig-Uno overview</a> · <a href="https://quinled.info/quinled-dig-uno-pinout-guide/">v4 pinout</a> · <a href="https://quinled.info/quinled-dig-uno-wiring-guide/">Wiring guide</a></p>
+<p class="fine">Inspired by <a href="https://github.com/martinwoodward/octolamp">Martin Woodward’s Octolamp</a>. Independent prototype. The project’s MIT license grants no trademark rights. OpenAI owns the Blossom mark. Review the <a href="https://openai.com/brand/">brand guidelines</a> for restricted uses. See NOTICES.md.</p>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>21 &nbsp; / &nbsp; 22</span></footer>
+</section>
+
+<section id="bench" aria-labelledby="title-bench">
+<header><a href="#contents">Blossom  /  Manual</a><span>Bench sheet   /   One lamp</span></header>
+<article>
+<h2 id="title-bench">Before the first switch-on</h2>
+<p class="lead">Keep this page beside the lamp. Use pages 5–14 for the full procedure. Disconnect the adapter before any wiring change.</p>
+<figure><img src="guide/circuit.svg" alt="5 V supply via a 2 A fuse to WLED. Controller 5 V, DATA and GND to run 1 5 V, DIN and GND."></figure>
+<h3>Controller set up with the lamp disconnected</h3>
+<ul class="check">
+<li>Enclosed regulated 5 V DC, 3 A adapter. Polarity verified. Covered 2 A fuse in +5 V near the source. Correct controller input, output and common GND.</li>
+<li>Automatic limiter on, 850 mA saved and checked after restart. WS281x RGB, GRB to start, one output, board GPIO confirmed, start 0, length 78, skip 0.</li>
+<li>Startup lighting off, boot preset 0. Two-pixel sample responds correctly to red, green and blue.</li></ul>
+<h3>Adapter unplugged and harness isolated</h3>
+<ul class="check">
+<li>6 × 13 pixels. Runs 1, 3 and 5 point inward. Runs 2, 4 and 6 point outward. Five links, each +5 V to +5 V, GND to GND and DOUT to DIN. Run 6 end insulated.</li>
+<li>Continuity checked on both rails and each jumper. No bridges, unexplained low resistance or exposed conductors. Jacket secured and no wire under a ledge.</li>
+<li>Controller enclosed. No live test clips, loose wire strands or conductive tools left in the work area. Only now connect the lamp with power removed.</li></ul>
+<h3>Stay with the lamp during testing</h3>
+<ul class="check">
+<li>Start dim. Test Solid red, green and blue, then a slow Chase. Check all 78 LEDs. Monitor heat with the face loose, after curing and in the installed position.</li>
+<li>Confirm both inserts held, cable slack and support stable. Keep the disconnect accessible.</li></ul>
+<aside class="warn"><strong>Stop and unplug</strong> Heat, odor, softening, flickering, resets, blown fuse or a loose mount require investigation before further use. Software off leaves the circuitry powered.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 01</span><span>22 &nbsp; / &nbsp; 22</span></footer>
+</section>
+<script src="guide/locator.js"></script>
+</body>
+</html>

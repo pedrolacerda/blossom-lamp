@@ -1,5 +1,9 @@
 # Blossom wall lamp
 
+**[Assembly and operating manual](../../Manual.pdf)** · [Interactive LED map](../../Manual.html#rails) · [WLED controls](../../Manual.html#operate)
+
+Read pages 5–14 before wiring. Try two spare pixels first and check the 850 mA limiter. Use the recessed wall cable tie on page 10 and follow pages 15–16 for closure and mounting. Print page 22 as a bench checklist. Open the HTML links from the extracted project in a browser.
+
 ![CAD render of the wall-mounted lamp](lamp.png)
 
 **Converting a desk lamp?** Print only [01_wall_shell.stl](STL/01_wall_shell.stl) and the small [screw](Fit_test/test_screw.stl) and [cord](Fit_test/test_cord.stl) samples. The reflector and diffuser are identical to the desk version. Disconnect power, release the inserts carefully and reroute the existing 5 V lead through the bottom opening. Check cable size and length first. The stand is omitted.
