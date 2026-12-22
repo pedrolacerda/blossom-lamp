@@ -148,6 +148,7 @@
     $('petal-hex').value = hex;
     power.textContent = current.on ? 'Petal on' : 'Petal off';
     power.setAttribute('aria-pressed', String(current.on));
+    window.previewBlossom?.(petals, selected);
     sendAll(sixPetals(petals));
     sendOne({seg: [current]}, 'Petal ' + (selected + 1) + ' only · WLED command');
   }

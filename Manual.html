@@ -612,6 +612,25 @@
 </div>
 <p class="petal-key">The number on the map is the physical run. WLED counts from zero. For example, petal 3 at the upper right uses segment 2, Start 26, Stop 39, Reverse on. See page 18 for all six ranges.</p>
 </div>
+<div class="screen" id="simulation" hidden>
+<canvas width="576" height="480" role="img" aria-label="Simulated lamp through a milky diffuser"></canvas>
+<div class="sim-options">
+<h3>Through the diffuser</h3>
+<fieldset><legend>Lamp</legend>
+<label><input type="radio" name="sim-build" checked><span>Desk</span></label>
+<label><input id="sim-wall" type="radio" name="sim-build"><span>Wall</span></label>
+</fieldset>
+<fieldset><legend>Room light</legend>
+<label><input type="radio" name="sim-room" checked><span>Dim</span></label>
+<label><input id="sim-bright" type="radio" name="sim-room"><span>Bright</span></label>
+</fieldset>
+<fieldset><legend>Preview</legend>
+<label><input type="radio" name="sim-show" checked><span>Together</span></label>
+<label><input id="sim-solo" type="radio" name="sim-show"><span id="sim-target">Petal 3 only</span></label>
+</fieldset>
+</div>
+<p class="fine">Simulated at master 20 with a 1.2 mm milky face. Select a number on the map to follow that petal. These viewing options leave your download unchanged. Printed PLA and LEDs can shift the actual colors.</p>
+</div>
 <div id="petal-commands" class="screen" hidden>
 <div class="library-download">
 <button id="download-library" type="button">Download with my colors</button>
@@ -690,6 +709,8 @@
 <footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>27 &nbsp; / &nbsp; 27</span></footer>
 </section>
 <script src="guide/locator.js"></script>
+<script src="guide/optic-data.js"></script>
+<script src="guide/preview.js"></script>
 <script src="guide/lighting.js"></script>
 </body>
 </html>

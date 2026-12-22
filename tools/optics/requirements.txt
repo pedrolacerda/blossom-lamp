@@ -1,0 +1,6 @@
+cadquery==2.7.0
+embreex==4.4.0.post1
+numpy==2.3.5
+oidn==0.2.1
+pillow==13.0.0
+scipy==1.17.0

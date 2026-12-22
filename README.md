@@ -2,17 +2,38 @@
 
 A 3D-printable lamp in the shape of OpenAI’s Blossom. Six curved LED strips light a translucent face, with seven openings all the way through. Choose a **desk stand** or a **wall mount** with hidden screw pockets. Both versions use the same reflector, diffuser and 78-pixel WLED layout.
 
-[**Interactive manual**](https://pedrolacerda.github.io/blossom-lamp/Manual.html) · [WLED presets](#import-the-wled-presets) · [Printable manual](Manual.pdf) · [A1 print overview](Start_here.pdf) · [Filament buying guide](Filaments.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
+[**Interactive manual**](https://pedrolacerda.github.io/blossom-lamp/Manual.html) · [Petal color preview](#petal-color-preview) · [WLED presets](#import-the-wled-presets) · [Printable manual](Manual.pdf) · [A1 print overview](Start_here.pdf) · [Filament buying guide](Filaments.pdf) · [License](LICENSE)
 
 | Desk lamp | Wall lamp |
 | :--- | :--- |
-| [![CAD rendering of the illuminated desk lamp on its stand](Desk/Desk_build/lamp.png)](Desk/README.md) | [![CAD rendering of the illuminated wall lamp with a bottom cable exit](Wall/Wall_build/lamp.png)](Wall/README.md) |
+| [![Simulated six-color desk lamp with light reflecting off the tabletop](guide/colors/desk.webp)](Desk/README.md) | [![Simulated six-color lamp on a plaster wall, cable at the bottom](guide/colors/wall.webp)](Wall/README.md) |
+| [Desk build](Desk/README.md) · [Warm white render](Desk/Desk_build/lamp.png) | [Wall build](Wall/README.md) · [Warm white render](Wall/Wall_build/lamp.png) |
 | 210 mm tall on a 112 × 74 mm base | 204 × 204 × 34.6 mm, screws 140 mm apart |
 | **4 plates** · 8 h 20 min · 335 g PLA | **3 plates** · 9 h 12 min · 364 g PLA |
 | [Fit tests](Desk/Desk_fit_tests_A1.3mf) · [Full A1 project](Desk/Blossom_desk_A1.3mf) | [Fit tests](Wall/Fit_tests_A1.3mf) · [Full A1 project](Wall/Blossom_wall_A1.3mf) |
 | [Print guide](Desk/A1_print_guide.pdf) · [Assembly](Desk/Desk_build/Build_guide.pdf) · [LED maps](Desk/Desk_build/Bench_maps_A4.pdf) | [Print guide](Wall/A1_print_guide.pdf) · [Assembly](Wall/Wall_build/Build_guide.pdf) · [LED maps](Wall/Wall_build/Bench_maps_A4.pdf) |
 
-The images are CAD renders. Print estimates exclude fit tests and manual spool changes. All 13 plates, including the sample sets, were sliced in Bambu Studio 2.9.2.65. **Both designs are digital prototypes.** Fit, stability, wall loading, adhesive retention and operating temperature still need physical testing.
+Both images simulate **Six petals**, preset 10 in [presets.json](presets.json), in a dim room. **Both designs are digital prototypes.** Fit, light output, stability, wall loading, adhesive retention and operating temperature still need physical testing. All 13 plates, including the sample sets, were sliced in Bambu Studio 2.9.2.65. Print estimates exclude fit tests and manual spool changes.
+
+## Petal color preview
+
+[**Try your own colors in the interactive preview**](https://pedrolacerda.github.io/blossom-lamp/Manual.html#petals). Tap a number, choose a color and scroll to **Through the diffuser**. Switch between Desk and Wall, compare Dim and Bright room lighting, or isolate the selected petal. The viewing options leave your WLED download unchanged.
+
+Each view below lights just **one 13-LED strip**. Face the lamp with the cable down. P1 starts at the lower right and the numbers run counterclockwise. The hex codes are the values to enter in WLED.
+
+| P1 · Orange · `#FF7733` | P2 · Pink · `#FF548C` | P3 · Cyan · `#00CCEE` |
+| :---: | :---: | :---: |
+| ![Orange lower-right petal glowing alone](guide/colors/petal-1.webp) | ![Pink right petal glowing alone](guide/colors/petal-2.webp) | ![Cyan upper-right petal glowing alone](guide/colors/petal-3.webp) |
+| Lower right · LEDs 0–12 | Right · LEDs 13–25 | Upper right · LEDs 26–38 |
+| **P4 · Violet · `#9875FF`** | **P5 · Blue · `#558CFF`** | **P6 · Mint · `#10DD96`** |
+| ![Violet upper-left petal glowing alone](guide/colors/petal-4.webp) | ![Blue left petal glowing alone](guide/colors/petal-5.webp) | ![Mint lower-left petal glowing alone](guide/colors/petal-6.webp) |
+| Upper left · LEDs 39–51 | Left · LEDs 52–64 | Lower left · LEDs 65–77 |
+
+**What to expect from a print.** The LEDs shine sideways into a white reflector under a shared 1.2 mm milky PLA face. Light can spread a short way into the next strip at a junction. With all six on, look for a pale blend where cyan meets pink and a warmer patch where orange meets mint. The colors should stand out more in a dim room. Bright room light, filament tint, wall color and LED variation can all change what you see.
+
+**Compare with your lamp.** [Import the library](#import-the-wled-presets), recall **Six petals** and leave master brightness at **20/255** with the **850 mA** limit enabled. To match the P3 picture, turn off the other five rows in Segments. The P3 shortcut alone selects a petal for editing. Recall Six petals to restore the original colors. If an entire different strip lights, check the [wiring map](https://pedrolacerda.github.io/blossom-lamp/Manual.html#rails).
+
+These are [simulations from the printable geometry](tools/optics/README.md). The model estimates light spread and relative color. Actual brightness and color accuracy need measurements on a printed lamp.
 
 ## Build, wire and control the lamp
 

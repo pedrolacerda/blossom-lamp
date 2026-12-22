@@ -3,6 +3,8 @@
 *.stl binary
 *.step binary
 *.png binary
+*.webp binary
+guide/optic-data.js -diff linguist-generated=true
 *.pdf binary
 *.md text diff=markdown
 *.py text diff=python

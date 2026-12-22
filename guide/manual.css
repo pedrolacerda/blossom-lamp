@@ -215,3 +215,19 @@ article>.pair,article>.record,article>.hero{margin-top:16px}
  .shortcut-demo{padding:12px 20px}
  .shortcut-demo b{padding:7px 10px}
 }
+
+/* Offline simulation uses separate display controls to preserve the WLED export. */
+#simulation:not([hidden]){display:grid;grid-template-columns:1.5fr 1fr;gap:12px 20px;align-items:center;border-top:1px solid var(--line);padding-top:19px}
+#simulation canvas{width:100%;height:auto;min-width:0;border-radius:9px}
+#simulation p{grid-column:1/-1}
+.sim-options fieldset{display:flex;padding:0;margin:14px 0 0;border:0;gap:4px;min-width:0}
+.sim-options legend{padding:0;font-size:13px;color:var(--mut);margin-bottom:4px}
+.sim-options label{flex:1;text-align:center;position:relative;cursor:pointer}
+.sim-options input{opacity:0;position:absolute;left:0}
+.sim-options span{display:block;font-size:14px;line-height:24px;border:1px solid var(--line);border-radius:5px;padding:7px 3px;color:var(--pine);font-weight:700}
+.sim-options input:checked+span{color:white;background:var(--pine);border-color:var(--pine)}
+.sim-options input:focus-visible+span{outline:3px solid var(--rust);outline-offset:2px}
+@media screen and (max-width:660px){
+ #simulation:not([hidden]){grid-template-columns:minmax(0,1fr)}
+ .sim-options fieldset{margin-top:9px}
+}
