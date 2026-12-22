@@ -2,7 +2,7 @@
 
 A 3D-printable lamp in the shape of OpenAI’s Blossom. Six curved LED strips light a translucent face, with seven openings all the way through. Choose a **desk stand** or a **wall mount** with hidden screw pockets. Both versions use the same reflector, diffuser and 78-pixel WLED layout.
 
-[**Interactive manual**](https://pedrolacerda.github.io/blossom-lamp/Manual.html) · [Printable manual](Manual.pdf) · [A1 print overview](Start_here.pdf) · [Filament buying guide](Filaments.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
+[**Interactive manual**](https://pedrolacerda.github.io/blossom-lamp/Manual.html) · [WLED presets](#import-the-wled-presets) · [Printable manual](Manual.pdf) · [A1 print overview](Start_here.pdf) · [Filament buying guide](Filaments.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
 
 | Desk lamp | Wall lamp |
 | :--- | :--- |
@@ -33,8 +33,34 @@ The planner runs locally and never connects to the controller. You can follow th
 | 17–19 | Save steady and animated presets, use a timer or supported button and back up WLED. |
 | 20–22 | Diagnose faults, record the build and print the one-page bench checklist. |
 | 23–25 | Configure the six lighting presets and control petals separately or in groups. |
+| 26–27 | Import the complete preset library, try the petal shortcuts and restore a backup. |
 
 The instructions assume an external controller with WLED preinstalled. The QuinLED Dig-Uno v4 example is board-specific. Verify your revision’s data pin, terminal labels and power ratings. Leave the lamp disconnected until the 850 mA limiter is saved. Use the separate actual-size wiring maps and drilling templates for measurements.
+
+## Import the WLED presets
+
+[**Download presets.json**](https://pedrolacerda.github.io/blossom-lamp/presets.json) · [Illustrated instructions](https://pedrolacerda.github.io/blossom-lamp/Manual.html#import) · [Petal shortcuts](https://pedrolacerda.github.io/blossom-lamp/Manual.html#shortcuts)
+
+**Restore replaces every preset and playlist on that controller.** Back up first. To add just one look to your existing library, use the [individual commands](https://pedrolacerda.github.io/blossom-lamp/Manual.html#recipes) instead.
+
+1. Save [`presets.json`](presets.json) from the root of the project. If your browser displays the JSON, use **Save as** or the download button on page 26 of the interactive manual. For your own colors, use **Download with my colors** in the [petal planner](https://pedrolacerda.github.io/blossom-lamp/Manual.html#petals). This exports the same library with your color and power choices in preset 10.
+2. Open one lamp's WLED web interface on the same Wi-Fi. This file targets WLED 16.0.1 and the documented single 78-LED output. Check the **850 mA** limit and turn Sync off. The file leaves networking, wiring settings and current limits unchanged.
+3. Open **Config → Security & Updates → Backup & Restore**. Choose **Backup presets**. Keep the downloaded backup under a dated name for that lamp. Review the preset IDs used at boot, by buttons and by timers. They will refer to the new library.
+4. Under **Restore presets**, choose the new `presets.json` and press **Upload**. Leave **Restore configuration** alone. Cancel if WLED reports invalid JSON. Wait for **File Uploaded!**, reload the main page and open **Presets**. Try **Nightlight**, then **Six petals**. Repeat separately for the other lamp.
+5. To undo the import, use **Restore presets** again with that lamp's saved backup. Reload and restore any trigger assignments you changed.
+
+| Preset IDs | Names in WLED | Use |
+| --- | --- | --- |
+| 1, 2 | Warm desk, Outward | The original steady amber and outward wipe examples |
+| 3–8 | OpenAI, Aurora, Relax, Rainbow, Sunset, Nightlight | Six whole-lamp scenes in that order |
+| 10 | Six petals | Load six named 13-LED segments with individual colors |
+| 11–16 | Edit petal 1 through Edit petal 6 | Quick load **P1–P6** selects one petal without changing any colors |
+| 17 | Edit all petals | `P*` selects all six for the next edit |
+| 21–26 | Toggle petal 1 through Toggle petal 6 | Switch one petal off or on while master Power is on |
+
+**Load Six petals once before using petal controls.** Confirm six rows in Segments. Tap **P3**, choose **Effects → Solid** and change the first color slot. Only the upper-right petal should change. Use its row slider to dim it or **Toggle petal 3** to switch it off and on. Choose **P4** to keep editing. Reloading Six petals resets your edits.
+
+Save your design to a free ID with **Use current state**, **Include brightness** and **Save segment bounds** on, and **Checked segments only** and **Apply at boot** off. After any whole-lamp scene, recall this design or **Six petals** before using shortcuts. With just one segment, petal 1 can affect the entire lamp and petals 2–6 are unavailable.
 
 ## Filaments to buy
 
@@ -72,7 +98,9 @@ Use an external certified 5 V, 3 A supply, a suitable WLED controller and a 2 A 
 | Desk | [STEP](Desk/Desk_build/CAD/Blossom.step) | [STLs](Desk/Desk_build/STL/) | [CadQuery](Desk/Desk_build/Source/) | [Report](Desk/Print_checks.json) |
 | Wall | [STEP](Wall/Wall_build/CAD/Blossom_wall.step) | [STLs](Wall/Wall_build/STL/) | [CadQuery](Wall/Wall_build/Source/) | [Report](Wall/Print_checks.json) |
 
-Run `python3 tools/verify.py` from the repository root to check the saved print projects, their SHA-256 hashes and local documentation links. This check uses only the Python standard library.
+Run `python3 tools/verify.py` from the repository root to check the saved print projects, their SHA-256 hashes, the WLED library and local documentation links. This check uses only the Python standard library.
+
+To regenerate the stock `presets.json` from the manual's recipes and LED map, open `Manual.html`, choose **Individual petal controls → Reset all six → Download with my colors** and replace the root file with the download. Keep the compact JSON formatting and the initial empty ID 0 for WLED's file reader.
 
 For geometry checks, use Python 3.12 in a virtual environment. The two generators use the same dependencies.
 

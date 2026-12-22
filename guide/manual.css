@@ -189,3 +189,29 @@ article>.pair,article>.record,article>.hero{margin-top:16px}
  .petal-numbers button{width:26px;height:26px;font-size:13px}
  .petal-editor{display:none!important}
 }
+
+/* WLED library downloads and quick-load reference */
+.library-download{display:flex;align-items:center;gap:16px;padding:16px;background:var(--mist)}
+.library-download p{font-size:14px}
+.library-download>a,.library-download button{flex:none;color:white;background:var(--pine);border:0;border-radius:5px;text-decoration:none;font-size:14px;padding:12px 15px;text-align:center}
+.library-download>a:hover,.library-download button:hover{background:var(--ink)}
+.shortcut-demo{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#122723;color:white;padding:17px 22px;border-radius:8px}
+.shortcut-demo span{font-weight:700}
+.shortcut-demo b{padding:10px 12px;border:1px solid #72938d;border-radius:6px;font:700 16px var(--mono)}
+.shortcut-demo .chosen{background:#aff6dc;color:#122723;border-color:#aff6dc}
+.shortcut-demo+.fine{margin-top:7px}
+@media screen and (max-width:660px){
+ .library-download{flex-direction:column;align-items:stretch;gap:10px}
+ .shortcut-demo{flex-wrap:wrap;padding:12px;gap:3px}
+ .shortcut-demo span{width:100%;margin-bottom:6px}
+ .shortcut-demo b{font-size:14px;padding:8px 6px}
+}
+@media print{
+ #import article,#shortcuts article{font-size:14px}
+ #import article>*+*,#shortcuts article>*+*{margin-top:12px}
+ #import li+li,#shortcuts li+li{margin-top:8px}
+ #shortcuts td{font-size:13.5px}
+ .library-download{padding:10px 14px}
+ .shortcut-demo{padding:12px 20px}
+ .shortcut-demo b{padding:7px 10px}
+}

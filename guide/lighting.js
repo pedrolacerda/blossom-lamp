@@ -1,4 +1,4 @@
-// Offline WLED 16.0.1 reference. Only the user can paste commands into WLED.
+// Offline WLED 16.0.1 reference. Nothing here communicates with the controller.
 (() => {
   const $ = id => document.getElementById(id);
   const runs = Array.from(document.querySelectorAll('#segments tbody tr'), row => {
@@ -58,17 +58,25 @@
     };
   }
 
+  function wholeLamp(bri, settings) {
+    const span = {...defaults, id: 0, start: 0, stop: 78, rev: false, ...settings};
+    // WLED disables ranges absent from a full saved preset with stop=0.
+    const clearOthers = runs.slice(1).map(({id}) => ({id, stop: 0}));
+    return {on: true, bri, mainseg: 0, seg: [span, ...clearOthers]};
+  }
+
+  const recipes = {};
   for (const card of document.querySelectorAll('.recipe')) {
     const name = card.querySelector('h3').textContent;
     const colors = Array.from(card.querySelectorAll('code:not(.alternative)'), c => c.textContent);
     for (const code of card.querySelectorAll('code')) code.style.setProperty('--chip', '#' + code.textContent);
-    const span = {...defaults, id: 0, start: 0, stop: 78, rev: false, ...effects[card.id]};
-    if (colors.length) span.col = colors;
-    // WLED disables ranges absent from a full saved preset with stop=0.
-    const clearOthers = runs.slice(1).map(({id}) => ({id, stop: 0}));
+    const settings = {...effects[card.id]};
+    if (colors.length) settings.col = colors;
+    const state = wholeLamp(Number(card.dataset.master), settings);
+    recipes[card.dataset.preset] = {n: name, ...state};
     const show = command(card, name + ' · WLED command',
       'For the 78-LED lamp only. Recall turns it on, sets the master level and replaces segments 0–5 with one span. In + Preset, clear Use current state, paste into API command and save to an unused ID. Keep Apply at boot off.');
-    show({on: true, bri: Number(card.dataset.master), mainseg: 0, seg: [span, ...clearOthers]});
+    show(state);
   }
 
   const face = document.querySelector('.petal-face');
@@ -84,6 +92,45 @@
     'Recall Six petals first. This sets the numbered segment’s color, power and Solid effect, keeping the other rows and brightness intact. It targets the specified ID even if another row is selected. Save with the page 23 API command steps.');
   let selected = 2;
   let petals;
+
+  function sixPetals(states) {
+    const seg = runs.map((run, i) => ({...defaults, ...run, n: 'Petal ' + (i + 1), ...states[i]}));
+    return {on: true, bri: 20, mainseg: 0, seg};
+  }
+
+  // IDs 1 and 2 match the original manual. WLED reserves the first empty entry.
+  function presetLibrary() {
+    const amber = 'FFA55A';
+    const wipe = {fx: 3, sx: 32, ix: 128, pal: 2, col: [amber, '000000']};
+    const library = {
+      0: {},
+      1: {n: 'Warm desk', ...wholeLamp(20, {...solid, col: [amber]})},
+      2: {n: 'Outward', ...sixPetals(runs.map(() => wipe))},
+      ...recipes,
+      10: {n: 'Six petals', ...sixPetals(petals)}
+    };
+    // Match WLED's exclusive selection. Keep bounds, effects and brightness untouched.
+    const select = target => runs.map(({id}) => ({id, sel: target === null || target === id}));
+    for (const {id} of runs) {
+      const number = id + 1;
+      library[11 + id] = {n: 'Edit petal ' + number, ql: 'P' + number, mainseg: id, seg: select(id)};
+      library[21 + id] = {n: 'Toggle petal ' + number, seg: {id, on: 't'}};
+    }
+    library[17] = {n: 'Edit all petals', ql: 'P*', mainseg: 0, seg: select(null)};
+    return library;
+  }
+
+  function downloadLibrary() {
+    // Use WLED's compact file format, including no spaces between keys and objects.
+    const file = new Blob([JSON.stringify(presetLibrary())], {type: 'application/json'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = 'presets.json';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  }
 
   function render() {
     const run = runs[selected];
@@ -101,7 +148,7 @@
     $('petal-hex').value = hex;
     power.textContent = current.on ? 'Petal on' : 'Petal off';
     power.setAttribute('aria-pressed', String(current.on));
-    sendAll({on: true, bri: 20, mainseg: 0, seg: petals.map((p, i) => ({...defaults, ...runs[i], ...p}))});
+    sendAll(sixPetals(petals));
     sendOne({seg: [current]}, 'Petal ' + (selected + 1) + ' only · WLED command');
   }
 
@@ -126,6 +173,7 @@
     render();
   });
   $('petal-reset').addEventListener('click', reset);
+  $('download-library').addEventListener('click', downloadLibrary);
   reset();
   $('petal-commands').hidden = false;
   document.querySelector('.petal-editor').hidden = false;

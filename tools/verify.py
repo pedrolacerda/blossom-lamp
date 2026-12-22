@@ -1,4 +1,4 @@
-"""Verify the published print files without installing a slicer or CAD packages."""
+"""Check the print projects, offline guide and WLED library with the standard library."""
 
 import hashlib
 import json
@@ -54,6 +54,59 @@ def check_links():
             check(doc, link)
 
 
+def check_presets():
+    """Validate the compact restore file and the actions behind the petal controls."""
+    raw = (ROOT / "presets.json").read_text(encoding="utf-8")
+    library = json.loads(raw)
+    if not raw.startswith('{"0":{},') or raw != json.dumps(library, separators=(",", ":")):
+        raise ValueError("WLED needs a compact preset library with an empty ID 0 first")
+    ids = {0, *range(1, 9), *range(10, 18), *range(21, 27)}
+    if set(library) != {str(i) for i in ids}:
+        raise ValueError("Preset IDs differ from the import guide")
+
+    # ID, name, effect, palette and master brightness of each one-segment scene.
+    scenes = [
+        (1, "Warm desk", 0, 0, 20), (3, "OpenAI", 0, 0, 20),
+        (4, "Aurora", 38, 4, 20), (5, "Relax", 2, 2, 20),
+        (6, "Rainbow", 9, 11, 20), (7, "Sunset", 65, 4, 18),
+        (8, "Nightlight", 0, 0, 8),
+    ]
+    for number, name, effect, palette, brightness in scenes:
+        scene = library[str(number)]
+        span, *clear = scene["seg"]
+        if (scene["n"], scene["bri"], span["fx"], span["pal"]) != (name, brightness, effect, palette):
+            raise ValueError(f"Check the settings for {name}")
+        if (span["id"], span["start"], span["stop"]) != (0, 0, 78) or clear != [
+            {"id": i, "stop": 0} for i in range(1, 6)
+        ]:
+            raise ValueError(f"{name} does not restore one 78-LED segment")
+
+    for key, name, effect in [("2", "Outward", 3), ("10", "Six petals", 0)]:
+        scene = library[key]
+        if scene["n"] != name or scene["bri"] != 20 or len(scene["seg"]) != 6:
+            raise ValueError(f"Invalid {name} layout")
+        for i, seg in enumerate(scene["seg"]):
+            if (seg["id"], seg["start"], seg["stop"], seg["rev"], seg["fx"]) != (
+                i, 13 * i, 13 * (i + 1), i % 2 == 0, effect
+            ):
+                raise ValueError(f"Check {name} petal {i + 1}")
+
+    # Selectors must leave every color, effect and power state alone.
+    for i in range(7):
+        target = str(i + 1) if i < 6 else "*"
+        action = library[str(11 + i)]
+        if action != {
+            "n": f"Edit petal {target}" if i < 6 else "Edit all petals",
+            "ql": f"P{target}", "mainseg": i if i < 6 else 0,
+            "seg": [{"id": j, "sel": i == 6 or j == i} for j in range(6)],
+        }:
+            raise ValueError(f"Check selection shortcut P{target}")
+    for i in range(6):
+        if library[str(21 + i)] != {"n": f"Toggle petal {i + 1}", "seg": {"id": i, "on": "t"}}:
+            raise ValueError(f"Check power toggle for petal {i + 1}")
+    print("WLED library passed (22 entries and six 13-LED petals)")
+
+
 def check_project(path, info, process):
     if hashlib.sha256(path.read_bytes()).hexdigest() != info["sha256"]:
         raise ValueError(f"{path.name} differs from the verified 3MF")
@@ -78,6 +131,7 @@ def check_project(path, info, process):
 
 def main():
     check_links()
+    check_presets()
     for variant in ("Desk", "Wall"):
         folder = ROOT / variant
         report = json.loads((folder / "Print_checks.json").read_text(encoding="utf-8"))

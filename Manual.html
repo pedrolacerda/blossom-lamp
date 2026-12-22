@@ -39,11 +39,13 @@
 <a href="#bench"><span>22</span>Bench checklist</a>
 <a href="#presets"><span>23</span>Save six looks in WLED</a>
 <a href="#recipes"><span>24</span>Colors and effect settings</a>
-<a href="#petals"><span>25</span>Individual petal controls</a></nav>
+<a href="#petals"><span>25</span>Individual petal controls</a>
+<a href="#import"><span>26</span>Download and import presets.json</a>
+<a href="#shortcuts"><span>27</span>Petal shortcuts and preset IDs</a></nav>
 <aside class="warn"><strong>Prototype status.</strong> The geometry and print files have been checked digitally. The wiring, light output, temperature, printed fit and wall retention still require physical tests. Use indoors in a dry location and supervise operation.</aside>
 <p class="fine">Use the <a href="#rails">wiring map</a> and <a href="#petals">petal planner</a> online or open Manual.html from the extracted project. Swipe wide diagrams sideways. Use the separate scale templates for marking and drilling.</p>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>01 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>01 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="parts" aria-labelledby="title-parts">
@@ -61,7 +63,7 @@
 <p><b>From the wall or stand toward you</b> &nbsp; Shell, flat wiring, reflector with LEDs, then diffuser. The LEDs shine sideways across the white channel. Laying them flat on the floor can create bright dots and leave the wires in the way.</p>
 <aside class="tip"><strong>Choose a location first.</strong> Leave room for a short lead to an enclosed external controller, a reachable adapter, ventilation and a little slack. The printed parts have no controller or mains compartment.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>02 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>02 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="kit" aria-labelledby="title-kit">
@@ -85,7 +87,7 @@
 <div><h4>Printing and mounting</h4><p>Full-size A1, 0.4 mm nozzle, textured PEI, PLA, calipers, labels, ruler and a plastic deburring tool. For the wall, add a level, detector for hidden utilities and tools specified for your anchors.</p></div></div>
 <aside class="warn"><strong>Before splicing</strong> If you cannot identify polarity, solder small pads or interpret the meter checks, have an experienced electronics builder make and test the low-voltage harness. Keep the adapter sealed.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>03 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>03 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="print" aria-labelledby="title-print">
@@ -112,7 +114,7 @@
 <aside class="tip"><strong>Using the <a href="Filaments.pdf">filament shopping list</a>?</strong> Select Bambu PLA Matte for Ivory White on plate 2 and PLA Basic for Jade White on plate 3. Keep the saved Translucent profile only with matching filament.</aside>
 <p class="fine">Nominal clearance is 0.35 mm per side. If parts bind, correct the print or calibration and repeat the sample. Scaling only one insert changes the LED and wire alignment.</p>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>04 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>04 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="circuit" aria-labelledby="title-circuit">
@@ -128,7 +130,7 @@
 <aside class="tip"><strong>Worked example  /  QuinLED Dig-Uno v4</strong> For the preassembled v4 with QuinLED ESP32, use main 5 V power, LED1 for data and <b>GPIO 2</b> in WLED. Leave LED2 unused. Check the <a href="https://quinled.info/quinled-dig-uno-pinout-guide/">pinout</a> against your exact revision. Other boards can use different pins. Use a separate insulated enclosure.</aside>
 <aside class="warn"><strong>Why limit brightness?</strong> At 60 mA per pixel, unrestricted white could demand 78 × 0.060 A = 4.68 A before controller overhead. The 850 mA software target is an estimate. Keep the physical fuse and never increase its rating to cure trips.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>05 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>05 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="network" aria-labelledby="title-network">
@@ -150,7 +152,7 @@
 <aside class="tip"><strong>Keep control local.</strong> Use a trusted network, avoid port forwarding and change default update credentials in Security &amp; Updates. A settings PIN does not secure all control traffic. Save credentials privately. Keep Sync off during setup.</aside>
 <p class="fine">No WLED installed? Use the controller maker’s firmware and flashing method for that exact board. Disconnect the strip and external supply for USB flashing. Recheck the pin mapping and page 7 after any flash or reset.</p>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>06 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>06 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="settings" aria-labelledby="title-settings">
@@ -176,7 +178,7 @@
 <p>Choose Save. Allow a restart, reconnect and read the values back. In Segments, use one segment from Start 0 to Stop 78. Set Effects to Solid, master brightness near 5% and power off in the interface. Disconnect the adapter before wiring.</p>
 <aside class="warn"><strong>Before connecting any LEDs</strong> Confirm 5 V output polarity at insulated test points using the DC volts procedure on page 6. Follow the maker’s instructions if a relay switches output power. Remove power again before attaching the test strip.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>07 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>07 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="sample" aria-labelledby="title-sample">
@@ -193,7 +195,7 @@
 <p><b>Inspect, insulate and test.</b> Apply the unpowered checks on page 13 to this short strip. Cover exposed joints and the unused end. Connect as on page 5 while unplugged. Power up, turn on the LEDs in WLED and try Solid red, green and blue at 5%. Both pixels should follow.</p>
 <aside class="tip"><strong>Try the lens now.</strong> Rest the strip on edge alongside the sample rail. Hold the lens over it to check diffusion, tint and bright dots. The sample has no wire holes. Unplug and disconnect the short strip before proceeding. If either LED fails, use page 20.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>08 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>08 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="rails" aria-labelledby="title-rails">
@@ -217,7 +219,7 @@
 <li><b>Match the arrows.</b> Rotate alternate pieces 180° in their own plane so the emitting side stays visible. Fit every piece before bonding. Never twist, crease or stretch the PCB, bend across a chip or force a turn tighter than its rating.</li></ol>
 <aside class="tip"><strong>Need an actual-size map?</strong> Print page 1 of the <a href="Desk/Desk_build/Bench_maps_A4.pdf">desk</a> or <a href="Wall/Wall_build/Bench_maps_A4.pdf">wall</a> Bench_maps_A4.pdf at 100% on A4. Check its 50 mm bar. This manual’s illustrations are reduced.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>09 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>09 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="cord" aria-labelledby="title-cord">
@@ -235,7 +237,7 @@
 <li><b>Fan out the insulated cores after the tie.</b> If removing outer jacket, protect the inner insulation. Route flat beneath the tray. Test that the tray sits on the ledge, then lift it and pass the loose ends through run 1’s outer port from back to front.</li></ol>
 <aside class="warn"><strong>If it does not fit</strong> Choose thinner insulation with the same electrical rating and repeat the fit check. Never shave the jacket at the tie, downsize power conductors to force a fit or trap a wire under the shell.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>10 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>10 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="rear" aria-labelledby="title-rear">
@@ -258,7 +260,7 @@
 <p><b>Measure before cutting.</b> Lay thread along each path, through the ports and up to the pads on both sides. Add a small relaxed bend at each end. Cut two power wires and one data wire per link. Label both ends. The table gives port-to-port distances only.</p>
 <aside class="tip"><strong>Keep the openings clear.</strong> Use page 2 of your Bench_maps_A4.pdf for a full-size rear view. Keep bundles in their channels. A shortcut across an opening will be visible and can keep the tray from seating.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>11 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>11 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="join" aria-labelledby="title-join">
@@ -281,7 +283,7 @@
 <li><b>Stick the strips.</b> Clean the rails with a PLA-safe cleaner and let dry. Peel a little liner at a time, start at the outside port and press the flexible backing between chips onto the vertical rail. Keep the tape below the rim. Follow the adhesive’s dwell time.</li></ol>
 <aside class="tip"><strong>If the tape lifts</strong> Remove power and correct the fit or backing adhesive. Avoid thick foam, hot glue, metal fasteners and blobs over the LEDs. Do not rely on the diffuser to hold a springing strip down.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>12 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>12 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="meter" aria-labelledby="title-meter">
@@ -306,7 +308,7 @@
 <li>Lay the tray on an insulating surface with no metal beneath. Keep the lens loose and all pixels visible. With power disconnected, fit the keyed lead to the controller and secure the enclosure.</li></ul>
 <aside class="warn"><strong>Stop on an unexplained reading.</strong> A continuity beep alone cannot prove a populated strip is safe. If resistance stays near zero across rails, isolate the last link you added and inspect it. Do not try power to find a short.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>13 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>13 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="test" aria-labelledby="title-test">
@@ -332,7 +334,7 @@
 <p>Unplug, rest the lens loosely in place and repeat. Check for light leaks and bright dots. Repeat again after full cure in the final position. These intervals are observation points, never a safety certification.</p>
 <aside class="warn"><strong>Disconnect immediately</strong> Stop for odor, rapid heating, softening, discoloration, buzzing, resets or flicker. Let everything cool. Find the fault before retesting. Do not leave this prototype operating unattended.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>14 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>14 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="close" aria-labelledby="title-close">
@@ -352,7 +354,7 @@
 <p>Support the controller separately. Leave slack and check for wobble, sliding or tipping before reconnecting. Keep away from edges and pull hazards. Lift the lamp and stand separately.</p></div></div>
 <p><b>Wall version</b> &nbsp; Omit the stand. Continue on page 16. For the desk version, repeat the temperature check on page 14 in the final position, then go to page 17.</p>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>15 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>15 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="mount" aria-labelledby="title-mount">
@@ -373,7 +375,7 @@
 <li><b>Hang while unplugged.</b> Hold the shell with the lead down. Place both large openings over the heads. Lower the shell 9–10 mm. Support it while checking both sides are seated and the rear is flush. Route slack downward and support the cable and controller separately.</li></ol>
 <aside class="tip"><strong>After installation</strong> Repeat the supervised test on page 14. To remove, unplug, support the shell, lift both sides until the heads clear the narrow slots, then pull straight out. Never lift by the face or cable.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>16 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>16 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="operate" aria-labelledby="title-operate">
@@ -392,7 +394,7 @@
 <div><h4>Everyday off</h4><p>Tap Power. The controller and strip can still draw power. Unplug the adapter before service or if leaving the lamp unattended.</p></div>
 <div><h4>Optional startup</h4><p>After testing, set Apply preset at boot to the saved ID in LED &amp; Hardware. Use a dim preset. Restart under supervision. For a dark start use ID 0 and disable power-up lighting.</p></div></div>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>17 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>17 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="segments" aria-labelledby="title-segments">
@@ -418,7 +420,7 @@
 <li><b>Save as Outward.</b> Use a new ID, for example 2. Include brightness and segment bounds. Switch between Warm desk and Outward and check the segment count each time.</li></ol>
 <aside class="tip"><strong>Restore a single span.</strong> If old ranges remain, remove the extra segments with their trash controls. Set segment 0 back to Start 0, Stop 78, Reverse off and Solid. Save the corrected state with bounds. Never move the physical strip to fix only an animation direction.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>18 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>18 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="extras" aria-labelledby="title-extras">
@@ -436,10 +438,10 @@
 <h3>Recall a preset at a set time</h3>
 <p>In Time &amp; Macros enable Get time from NTP server, select the local time zone and save. Check Info against a clock. Under Time-Controlled Presets, add a regular timer, choose the days, hour, minute and preset ID, enable it and save. Test a few minutes ahead while present, then disable the test. Avoid automatic starts when nobody is there.</p>
 <h3>Back up before changing settings</h3>
-<p>In Config → Security &amp; Updates → Backup &amp; Restore, use <b>Backup presets</b> and <b>Backup configuration</b>. Save both JSON files privately with the lamp name and date. Keep passwords separately. Configuration may contain network details.</p>
+<p>In Config → Security &amp; Updates → Backup &amp; Restore, use <b>Backup presets</b> and <b>Backup configuration</b>. Save both JSON files privately with the lamp name and date. Keep passwords separately. For the Blossom library, see <a href="#import">Import presets</a>.</p>
 <aside class="tip"><strong>After a restore, reset or firmware update</strong> Disconnect the LEDs first. Use the matching restore field for each backup on compatible hardware. Restoring can replace current settings. Verify the 850 mA limit, GPIO, output count, length and boot behavior before reconnecting.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>19 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>19 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="faults" aria-labelledby="title-faults">
@@ -461,7 +463,7 @@
 <tr><td>Wall moves or rattles</td><td>Remove the lamp immediately. Check the anchors, head size, both necks, gap, tie recess and cable tension. Replace cracked prints and retest low. Do not pack the slots with glue.</td></tr></tbody></table>
 <aside class="warn"><strong>A blown fuse is a warning.</strong> Unplug, locate and resolve the fault before fitting an identical 2 A DC fuse. Never bypass it. If the cause is unknown or a replacement opens, stop and have the circuit checked by a qualified person.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>20 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>20 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="record" aria-labelledby="title-record">
@@ -479,7 +481,7 @@
 <p><b>QuinLED</b> &nbsp; <a href="https://quinled.info/quinled-dig-uno/">Dig-Uno overview</a> · <a href="https://quinled.info/quinled-dig-uno-pinout-guide/">v4 pinout</a> · <a href="https://quinled.info/quinled-dig-uno-wiring-guide/">Wiring guide</a></p>
 <p class="fine">Inspired by <a href="https://github.com/martinwoodward/octolamp">Martin Woodward’s Octolamp</a>. Independent prototype. The project’s MIT license grants no trademark rights. OpenAI owns the Blossom mark. Review the <a href="https://openai.com/brand/">brand guidelines</a> for restricted uses. See NOTICES.md.</p>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>21 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>21 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="bench" aria-labelledby="title-bench">
@@ -504,13 +506,13 @@
 <li>Confirm both inserts held, cable slack and support stable. Keep the disconnect accessible.</li></ul>
 <aside class="warn"><strong>Stop and unplug</strong> Heat, odor, softening, flickering, resets, blown fuse or a loose mount require investigation before further use. Software off leaves the circuitry powered.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>22 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>22 &nbsp; / &nbsp; 27</span></footer>
 </section>
 <section id="presets" aria-labelledby="title-presets">
 <header><a href="#contents">Blossom  /  Manual</a><span>Lighting   /   Setup</span></header>
 <article>
 <h2 id="title-presets">Save six looks in WLED</h2>
-<p class="lead">A preset remembers a scene on one controller. Make one below, then repeat for the others. For different colors on different parts of the lamp, go to <a href="#petals">Individual petals</a>.</p>
+<p class="lead"><a href="#import">Import all six looks and petal controls</a> or follow these steps to add one preset at a time. To mix colors, see <a href="#petals">Individual petals</a>.</p>
 <div class="looks" aria-label="Choose a lighting recipe">
 <a href="#openai"><span></span>OpenAI<small>Steady white</small></a>
 <a href="#aurora"><span></span>Aurora<small>Cool waves</small></a>
@@ -532,7 +534,7 @@
 <p>Recall Warm desk, then tap the new preset’s name. Check the effect, brightness and layout. To revise it, adjust the lamp, expand that preset and choose <b>Overwrite with state</b>. Recheck the options before saving. Use a fresh ID to keep both versions.</p>
 <aside class="tip"><strong>Shortcut for 78 LEDs.</strong> In the <a href="https://pedrolacerda.github.io/blossom-lamp/Manual.html#recipes">interactive manual</a>, open a command on page 24 or 25 and tap <b>Copy JSON</b>. In + Preset, turn off <b>Use current state</b> and <b>Apply at boot</b>. Paste into <b>API command</b>, name it and save to a free ID. Tap its name to test. Full scenes replace the layout on recall.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>23 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>23 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="recipes" aria-labelledby="title-recipes">
@@ -542,27 +544,27 @@
 <p class="lead">Use the <a href="#presets">one-segment setup and save steps</a> for each look. Numbers are starting points on WLED’s 0–255 scale. The top slider controls master brightness. Leave segment brightness at full and keep the current limit on.</p>
 <p class="fine">Use the Colors tab’s palette list for names starting with *. Follow the slot numbers in order. A solid effect may show only the first slot. The RGB strip mixes white from red, green and blue.</p>
 <div class="recipes">
-<div class="recipe" id="openai" data-master="20">
+<div class="recipe" id="openai" data-preset="3" data-master="20">
 <h3>OpenAI</h3><b>Master 20 · 8%</b>
 <p>Choose <b>Solid</b>. Set slot 1 to <code>FFFFFF</code>. Check for even neutral white across the diffuser. If it looks blue, try <code class="alternative">FFF0DC</code> for a warmer white.</p>
 </div>
-<div class="recipe" id="aurora" data-master="20">
+<div class="recipe" id="aurora" data-preset="4" data-master="20">
 <h3>Aurora</h3><b>Master 20 · 8%</b>
 <p>Choose <b>Aurora</b>. Set Speed <b>24</b>, Intensity <b>128</b>. Pick <b>* Color Gradient</b>. Set 1 <code>00EB85</code>, 2 <code>0080FF</code>, 3 <code>9944FF</code>. Give the green, blue and violet waves time to drift in. Lower Intensity for fewer waves.</p>
 </div>
-<div class="recipe" id="relax" data-master="20">
+<div class="recipe" id="relax" data-preset="5" data-master="20">
 <h3>Relax</h3><b>Master 20 · 8%</b>
 <p>Choose <b>Breathe</b> at Speed <b>32</b>. Pick <b>* Color 1</b>. Set Fx (1) to <code>FFC080</code> and Bg (2) to <code>000000</code>. Watch the warm light rise and fall together. Lower Speed for a longer breath.</p>
 </div>
-<div class="recipe" id="rainbow" data-master="20">
+<div class="recipe" id="rainbow" data-preset="6" data-master="20">
 <h3>Rainbow</h3><b>Master 20 · 8%</b>
 <p>Choose <b>Rainbow</b> as both the effect and the palette. Set Speed <b>32</b> and Size <b>128</b>. No slot colors are needed. One spectrum travels through all six runs in wiring order. If the whole face changes hue together, check for Colorloop.</p>
 </div>
-<div class="recipe" id="sunset" data-master="18">
+<div class="recipe" id="sunset" data-preset="7" data-master="18">
 <h3>Sunset</h3><b>Master 18 · 7%</b>
 <p>Choose <b>Palette</b>. Turn off <b>Animate Shift</b> and <b>Animate Rotation</b>. Leave Anamorphic on. Set Shift <b>0</b>, Size <b>120</b>, Rotation <b>0</b>. Pick <b>* Color Gradient</b> with 1 <code>FF3D24</code>, 2 <code>FF5795</code>, 3 <code>FF9800</code>. This palette blends from slot 3 through 2 to 1, giving a still orange, pink and red wash.</p>
 </div>
-<div class="recipe" id="nightlight" data-master="8">
+<div class="recipe" id="nightlight" data-preset="8" data-master="8">
 <h3>Nightlight</h3><b>Master 8 · 3%</b>
 <p>Choose <b>Solid</b>, set slot 1 to <code>FF700E</code> and dim to a faint amber. Raise the slider a little if the LEDs disappear. Save the steady light first. For a timed fade, recall it and start the <a href="#extras">Timer</a> separately.</p>
 </div>
@@ -570,7 +572,7 @@
 <aside><strong>Use a recipe on one petal.</strong> Recall <a href="#petals">Six petals</a> and tap just that segment’s name. Apply the effect, sliders, palette and colors above by hand. Keep the master level unchanged. If every petal changes, check for a single 0–78 segment or multiple selected rows.</aside>
 <p class="fine">If your firmware uses other labels, check <a href="https://kno.wled.ge/features/effects/">WLED effects</a> and <a href="https://kno.wled.ge/features/palettes/">palettes</a>. The manual’s controls only prepare text to paste in WLED. They never connect to the lamp.</p>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>24 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>24 &nbsp; / &nbsp; 27</span></footer>
 </section>
 
 <section id="petals" aria-labelledby="title-petals">
@@ -579,7 +581,7 @@
 <h2 id="title-petals">Control one petal at a time</h2>
 <p class="lead">Each petal follows one curved strip of 13 LEDs. Face the front with the cable down. The numbers start at the lower right and run counterclockwise. Light may blend where the strips meet.</p>
 <h3>Make a six-petal starting preset</h3>
-<p>Recall <b>Outward</b> or build the <a href="#segments">six segments on page 18</a>. Verify all six ranges. Stop is excluded, so each count is 13. In Segments, tick <b>Select all</b> beside Add segment, turn on each row, then choose <b>Solid</b> and a dim master level. Set slot 1 to a common starting color. Save the full layout as <b>Six petals</b> using <a href="#presets">page 23</a>.</p>
+<p>With the <a href="#import">imported library</a>, recall <a href="#shortcuts">Six petals</a> and skip this setup. Otherwise recall <b>Outward</b> or build the <a href="#segments">six segments on page 18</a>. Verify all six ranges. Stop is excluded, so each count is 13. In Segments, tick <b>Select all</b> beside Add segment, turn on each row, then choose <b>Solid</b> and a dim master level. Set slot 1 to a common starting color. Save the full layout as <b>Six petals</b> using <a href="#presets">page 23</a>.</p>
 <div class="petal-plan">
 <div class="petal-face">
 <svg viewBox="-106 -106 212 212" role="img" aria-labelledby="petal-caption">
@@ -610,17 +612,82 @@
 </div>
 <p class="petal-key">The number on the map is the physical run. WLED counts from zero. For example, petal 3 at the upper right uses segment 2, Start 26, Stop 39, Reverse on. See page 18 for all six ranges.</p>
 </div>
-<div id="petal-commands" class="screen" hidden></div>
+<div id="petal-commands" class="screen" hidden>
+<div class="library-download">
+<button id="download-library" type="button">Download with my colors</button>
+<p>Get the full <a href="#import">presets.json library</a> with your colors and power choices in <b>Six petals</b>. Importing replaces all presets and playlists. Back up first.</p>
+</div>
+</div>
 <h3>Try cyan on petal 3 in WLED</h3>
 <ol>
-<li><b>Select just one.</b> Tap the <b>name</b> of Segment 2. Only its left checkbox should be ticked. Expand the arrow to check Start 26 and Stop 39. The row’s check mark confirms changes to the range. Identify the range first if your IDs differ.</li>
+<li><b>Select just one.</b> Tap the <b>name</b> of Segment 2 (Petal 3 after import). Only its left checkbox should be ticked. Expand the arrow to check Start 26 and Stop 39. The row’s check mark confirms changes to the range. Identify the range first if your IDs differ.</li>
 <li><b>Change that petal.</b> Choose Effects → Solid, then Colors → first slot. Enter <code>00CCEE</code> and confirm. Only the upper-right strip should change. Use its row’s power icon or brightness slider to toggle or dim it. The top controls affect the whole lamp.</li>
-<li><b>Mix colors and effects.</b> Tap another name to move the selection. For a pair, tap Segment 0’s name, then tick Segment 3’s checkbox. Apply <a href="#relax">Relax’s Breathe settings</a> by hand to petals 1 and 4. Leave the master slider alone. Recalling the whole Relax preset would merge all six ranges.</li>
+<li><b>Mix colors and effects.</b> Tap another name to move the selection. For a pair, tap the name of segment 0 (Petal 1), then tick segment 3 (Petal 4). Apply <a href="#relax">Relax’s Breathe settings</a> by hand to petals 1 and 4. Leave the master slider alone. Recalling the whole Relax preset would merge all six ranges.</li>
 <li><b>Save the design.</b> Save to a new ID. Turn on Include brightness and Save segment bounds. Leave Checked segments only and Apply at boot off. Recall Warm desk, then your design. Verify six ranges and the individual colors return.</li>
 </ol>
 <aside class="tip"><strong>Save just one petal.</strong> Select only its row. In + Preset, turn on Use current state and <b>Checked segments only</b>. Turn off Include brightness, Save segment bounds and Apply at boot. Save to a free ID. Recall Six petals before testing. The partial preset targets the saved ID, even if you select another row.</aside>
 </article>
-<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 02</span><span>25 &nbsp; / &nbsp; 25</span></footer>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>25 &nbsp; / &nbsp; 27</span></footer>
+</section>
+
+<section id="import" aria-labelledby="title-import">
+<header><a href="#contents">Blossom  /  Manual</a><span>WLED   /   Import</span></header>
+<article>
+<h2 id="title-import">Import the lighting library</h2>
+<p class="lead">Use this file on either 78-LED Blossom lamp with WLED 16.0.1. Import once per controller. You can skip entering the <a href="#recipes">six recipes</a> by hand.</p>
+<aside class="warn"><strong>Restore replaces every preset and playlist on that controller.</strong> Back up first. To keep your current library and add one look, use the <a href="#presets">single-command method on page 23</a> instead.</aside>
+<div class="library-download">
+<a href="presets.json" download="presets.json">Download presets.json</a>
+<p>22 entries for both builds. The file includes lighting states and controls. Wi-Fi, output pins and the current limit stay as configured.</p>
+</div>
+<h3>Prepare one controller</h3>
+<ol>
+<li><b>Get the file.</b> Use the download above or the copy beside Manual.html in the extracted project. If the browser displays JSON, save it as <code>presets.json</code>. Avoid saving a GitHub preview page. For custom colors, use the <a href="#petals">planner on page 25</a>.</li>
+<li><b>Check the lamp.</b> Open its WLED address on the same Wi-Fi. Keep Sync off. Confirm <a href="#settings">one 78-pixel output and the 850 mA limit</a>. Use the standard layout with no other overlapping segments. Finish the strip tests before trying presets.</li>
+<li><b>Back up.</b> Go to <b>Config → Security &amp; Updates → Backup &amp; Restore</b>. Unlock settings if prompted. Tap <b>Backup presets</b>. Check the file downloaded, rename it with the lamp and date, and keep it separate from the new file.</li>
+<li><b>Review existing triggers.</b> Check Apply preset at boot under LED &amp; Hardware and button or timer IDs in Time &amp; Macros. They still call the same numbers after a restore. Disable or remap any that would now run the wrong scene.</li>
+</ol>
+<h3>Upload and check</h3>
+<ol>
+<li>Back in Backup &amp; Restore, use the <b>Restore presets</b> file picker. Select the new <code>presets.json</code> and tap <b>Upload</b> on that row. Leave <b>Restore configuration</b> alone. If WLED warns “JSON invalid”, cancel and download the file again.</li>
+<li>Wait for <b>File Uploaded!</b> Return to the main screen, reload and open <b>Presets</b>. No reboot is needed. Tap <b>Nightlight</b> for dim amber, then <b>Six petals</b>. Check for six 13-LED rows in Segments. Try the <a href="#shortcuts">petal shortcuts on page 27</a>.</li>
+</ol>
+<aside><strong>Undo the import.</strong> Use Restore presets again with that lamp’s original backup, upload and reload. Restore any trigger assignments you changed. If you still see the previous list, reopen the controller in a fresh browser tab.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>26 &nbsp; / &nbsp; 27</span></footer>
+</section>
+
+<section id="shortcuts" aria-labelledby="title-shortcuts">
+<header><a href="#contents">Blossom  /  Manual</a><span>WLED   /   Quick load</span></header>
+<article>
+<h2 id="title-shortcuts">Use the imported petal controls</h2>
+<p class="lead">After <a href="#import">importing the library</a>, open Presets and tap <b>Six petals</b> once. This loads the <a href="#petals">planner’s colors</a>. Recalling it again resets unsaved edits.</p>
+<div class="shortcut-demo" aria-label="Example of WLED Quick load with the third petal selected">
+<span>Quick load</span><b>P1</b><b>P2</b><b class="chosen">P3</b><b>P4</b><b>P5</b><b>P6</b><b>P*</b>
+</div>
+<p class="fine">Example only. Look for these labels in WLED. If Quick load is hidden, choose the corresponding name in Presets. WLED may sort by name or hide preset numbers.</p>
+<h3>Try a single petal</h3>
+<ol>
+<li><b>Select.</b> Tap <b>P3</b> or <b>Edit petal 3</b>. In Segments, only Petal 3 should be checked. It is WLED segment 2, Start 26, Stop 39. Selecting a petal leaves its light unchanged.</li>
+<li><b>Change it.</b> Choose Effects → Solid, then Colors → first slot. Try red. Only the upper-right petal should turn red. Use the row slider to dim it. Tap <b>Toggle petal 3</b> twice, pausing between taps, to switch it off and back on. Keep master Power on.</li>
+<li><b>Move on.</b> Choose P4 to edit the next petal while keeping petal 3 red. Tap <b>P*</b> to select all six for a shared change. For a pair, use the <a href="#petals">segment checkboxes</a>.</li>
+<li><b>Keep the result.</b> In + Preset, choose an unused ID such as 30. Enable Use current state, Include brightness and Save segment bounds. Clear Checked segments only and Apply at boot. Save. Recall this design to resume editing later.</li>
+</ol>
+<h3>What each preset does</h3>
+<table class="dense">
+<thead><tr><th>Preset ID</th><th>Name</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>1 · 2</td><td>Warm desk · Outward</td><td>Steady amber or six outward wipes</td></tr>
+<tr><td>3 · 4 · 5</td><td>OpenAI · Aurora · Relax</td><td>White, cool waves or warm breathing</td></tr>
+<tr><td>6 · 7 · 8</td><td>Rainbow · Sunset · Nightlight</td><td>Spectrum, sunset gradient or amber</td></tr>
+<tr><td>10</td><td>Six petals</td><td>Load six named, solid-color segments</td></tr>
+<tr><td>11–16</td><td>Edit petal 1–6</td><td>P1–P6 select one petal for edits</td></tr>
+<tr><td>17</td><td>Edit all petals</td><td>P* selects all six without resetting colors</td></tr>
+<tr><td>21–26</td><td>Toggle petal 1–6</td><td>Switch one petal’s power directly</td></tr>
+</tbody></table>
+<aside class="warn"><strong>Check for six segments before using shortcuts.</strong> Warm desk and the six recipes use one long segment. On that layout, petal 1 can affect the entire lamp and the other five are unavailable. Recall Six petals or a saved six-segment design first.</aside>
+</article>
+<footer><a href="#contents">Contents</a><span>Desk + Wall &nbsp; / &nbsp; Rev 03</span><span>27 &nbsp; / &nbsp; 27</span></footer>
 </section>
 <script src="guide/locator.js"></script>
 <script src="guide/lighting.js"></script>
