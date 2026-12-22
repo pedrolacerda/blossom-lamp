@@ -118,3 +118,74 @@ article>.pair,article>.record,article>.hero{margin-top:16px}
  #kit table th:nth-child(2){width:25%}
  #settings table th:nth-child(2){width:23%}
 }
+
+/* Lighting recipes and the front-view color planner */
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.looks a{padding:10px 12px;border:1px solid var(--line);border-radius:7px;color:var(--ink);text-decoration:none}
+.looks a:hover,.looks a:focus-visible{background:var(--mist);border-color:var(--pine)}
+.looks small{display:block;font-weight:400}
+.looks span{display:block;margin-bottom:6px;height:14px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #18322a30}
+.looks [href="#openai"] span{background:linear-gradient(105deg,#d6dfe2,#fff 40%,#fff 60%,#d6dfe2)}
+.looks [href="#aurora"] span{background:linear-gradient(105deg,#00eb85,#0080ff,#9944ff)}
+.looks [href="#relax"] span{background:linear-gradient(105deg,#955433,#ffc080,#ffe4c4,#ffc080,#955433)}
+.looks [href="#rainbow"] span{background:linear-gradient(105deg,#f23545,#fb902a,#ffed1c,#00cf62,#248eff,#8821f9)}
+.looks [href="#sunset"] span{background:linear-gradient(105deg,#ff9800,#ff5795,#ff3d24)}
+.looks [href="#nightlight"] span{background:linear-gradient(105deg,#622815,#ff700e,#622815)}
+.save-options{display:grid;grid-template-columns:1.4fr 1fr;gap:9px}
+.save-options div{background:var(--mist);font-size:14px;padding:10px 14px}
+.save-options b{display:block;color:var(--pine);text-transform:uppercase;font:700 13px/1.6 var(--mono)}
+.recipe{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 10px;border-top:1px solid var(--line);padding:16px 0;scroll-margin-top:18px}
+.recipe:target{border-color:var(--pine);background:linear-gradient(var(--mist),white 45px)}
+.recipe h3,.recipe p,.recipe>b{margin:0}
+.recipe>b{color:var(--pine);font:700 13px var(--mono)}
+.recipe p,.recipe details{grid-column:1/-1}
+.recipe code{white-space:nowrap}
+.recipe code:before{content:"";display:inline-block;vertical-align:-1px;width:.8em;height:.8em;border:1px solid #21393350;border-radius:50%;margin-right:4px;background:var(--chip)}
+.recipe code:not([style]):before{display:none}
+.wled-command{font-size:14px;min-width:0}
+.wled-command summary{color:var(--pine);font-weight:700;padding:5px 0;cursor:pointer}
+.wled-command p{margin:4px 0}
+.wled-command textarea{display:block;width:100%;font:12px/1.5 var(--mono);color:var(--ink);background:var(--mist);border:1px solid var(--line);border-radius:4px;padding:8px;margin:8px 0;resize:vertical;overflow-wrap:anywhere}
+.wled-command span{margin-left:10px;color:var(--mut)}
+.wled-command button,.petal-actions button{padding:9px 12px;font-size:14px}
+.petal-plan{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:20px}
+.petal-face{position:relative;background:#10221f;border-radius:9px}
+.petal-face svg{display:block;width:100%}
+.petal-numbers button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #ffffff70;width:37px;height:37px;padding:0;background:#10221f;color:#fff;font:700 16px var(--mono);cursor:default}
+.petal-numbers button:nth-child(1){left:63.9%;top:84.3%}
+.petal-numbers button:nth-child(2){left:86.6%;top:55.1%}
+.petal-numbers button:nth-child(3){left:72.8%;top:20.8%}
+.petal-numbers button:nth-child(4){left:36.1%;top:15.7%}
+.petal-numbers button:nth-child(5){left:13.4%;top:44.9%}
+.petal-numbers button:nth-child(6){left:27.2%;top:79.2%}
+.petal-editor h3{margin:4px 0 10px}
+#petal-range,#petal-direction{font:14px/1.45 var(--mono);margin:0}
+.petal-input,.petal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0}
+.petal-input input{cursor:pointer;width:60px;height:40px;border:1px solid var(--line);border-radius:6px;padding:1px 4px;background:white}
+.petal-input output{font:700 14px var(--mono)}
+#petal-commands details{border-bottom:1px solid var(--line);padding:6px 0}
+@media screen{
+ .interactive .petal-key{display:none}
+ .interactive .petal-face button,.interactive .petal-face use{cursor:pointer}
+ .interactive .petal-face button:is(:hover,[aria-pressed=true]){background:white;color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 0 0 4px white}
+ .petal-face button:focus-visible{outline:3px solid #ffdc70;outline-offset:5px}
+}
+@media screen and (max-width:660px){
+ .looks{grid-template-columns:1fr 1fr}
+ .petal-plan,.save-options{grid-template-columns:1fr}
+ .petal-face{width:min(100%,360px);margin:auto}
+ .recipe>b{font-size:12px}
+ .wled-command span{display:block;margin:6px 0}
+}
+@media print{
+ #contents nav a{padding:3px 0}
+ #presets article>*+*,#recipes article>*+*,#petals article>*+*{margin-top:12px}
+ #presets article,#recipes article,#petals article{font-size:14px}
+ #presets li+li,#petals li+li{margin-top:8px}
+ .looks a{padding:6px 10px}
+ .looks span{height:10px;margin-bottom:3px}
+ .recipe{padding:10px 0}
+ .petal-plan{grid-template-columns:210px 1fr}
+ .petal-numbers button{width:26px;height:26px;font-size:13px}
+ .petal-editor{display:none!important}
+}

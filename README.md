@@ -2,7 +2,7 @@
 
 A 3D-printable lamp in the shape of OpenAI’s Blossom. Six curved LED strips light a translucent face, with seven openings all the way through. Choose a **desk stand** or a **wall mount** with hidden screw pockets. Both versions use the same reflector, diffuser and 78-pixel WLED layout.
 
-[**Assembly and operating manual**](Manual.pdf) · [A1 print overview](Start_here.pdf) · [Filament buying guide](Filaments.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
+[**Interactive manual**](https://pedrolacerda.github.io/blossom-lamp/Manual.html) · [Printable manual](Manual.pdf) · [A1 print overview](Start_here.pdf) · [Filament buying guide](Filaments.pdf) · [Desk build](Desk/README.md) · [Wall build](Wall/README.md) · [License](LICENSE)
 
 | Desk lamp | Wall lamp |
 | :--- | :--- |
@@ -16,7 +16,13 @@ The images are CAD renders. Print estimates exclude fit tests and manual spool c
 
 ## Build, wire and control the lamp
 
-Use the [illustrated manual (PDF)](Manual.pdf) at the bench. For the interactive version, extract the full project, open [Manual.html](Manual.html) in a browser and select **Front map and strip cuts**. Tap a run number to locate its rail, pixel range and connections. The map works offline and does not control any hardware.
+Open the [interactive manual](https://pedrolacerda.github.io/blossom-lamp/Manual.html) online or extract the project and open [Manual.html](Manual.html) offline. Keep the `guide` folder alongside it. Use the [illustrated PDF](Manual.pdf) at the bench.
+
+- [Find a strip](https://pedrolacerda.github.io/blossom-lamp/Manual.html#rails) to see its rail, pixel range and connections.
+- [Save a preset in WLED](https://pedrolacerda.github.io/blossom-lamp/Manual.html#presets) and try the [six lighting recipes](https://pedrolacerda.github.io/blossom-lamp/Manual.html#recipes) for OpenAI, Aurora, Relax, Rainbow, Sunset and Nightlight.
+- [Plan individual petals](https://pedrolacerda.github.io/blossom-lamp/Manual.html#petals) by tapping a numbered strip to see its WLED segment, choose a color and toggle its power. Save the full design or just one petal.
+
+The planner runs locally and never connects to the controller. You can follow the steps in WLED or copy a generated JSON command into a new preset. The commands assume the documented 78-LED layout and WLED 16.0.1. Back up presets first and keep the 850 mA limit enabled on each lamp.
 
 | Manual pages | What to do |
 | --- | --- |
@@ -26,6 +32,7 @@ Use the [illustrated manual (PDF)](Manual.pdf) at the bench. For the interactive
 | 15–16 | Bond the inserts and use the desk stand or mount the wall shell. |
 | 17–19 | Save steady and animated presets, use a timer or supported button and back up WLED. |
 | 20–22 | Diagnose faults, record the build and print the one-page bench checklist. |
+| 23–25 | Configure the six lighting presets and control petals separately or in groups. |
 
 The instructions assume an external controller with WLED preinstalled. The QuinLED Dig-Uno v4 example is board-specific. Verify your revision’s data pin, terminal labels and power ratings. Leave the lamp disconnected until the 850 mA limiter is saved. Use the separate actual-size wiring maps and drilling templates for measurements.
 
